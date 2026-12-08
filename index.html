@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>flamingo portal</title>
+  <meta name="description" content="Architektur &amp; Raumplanung in Wien — Einsendungen, Jobs &amp; Veranstaltungen" />
+  <meta property="og:title" content="flamingo portal" />
+  <meta property="og:description" content="Architektur &amp; Raumplanung in Wien — Einsendungen, Jobs &amp; Veranstaltungen" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./favicon.png" />
+  <style>
+    :root {
+      --hero-accent: #111111;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #111111;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+    }
+
+    /* Sticky Header (nur Logo links) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      height: 50px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #111111;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 12px;
+    }
+
+    .brand-home {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 4px 4px 4px 0;
+      margin: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .brand-logo {
+      height: 26px;
+      width: auto;
+      display: block;
+      filter: grayscale(100%) brightness(0);
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      height: 20px;
+      width: auto;
+      display: block;
+      filter: grayscale(100%) brightness(0);
+      flex-shrink: 0;
+    }
+
+    /* Hero-Bereich (füllt den gesamten Bildschirm bis zur Jobs/Veranstaltungen-Leiste unten) */
+    .submissions-hero {
+      min-height: calc(100vh - 94px);
+      min-height: calc(100dvh - 94px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 36px 20px 44px;
+      background: #ffffff;
+      color: var(--hero-accent);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    .hero-kicker {
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--hero-accent);
+      opacity: 0.82;
+      margin-bottom: 18px;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .hero-theme-link {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: clamp(26px, 7.5vw, 42px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--hero-accent);
+      text-decoration: none;
+      border-bottom: 2px solid var(--hero-accent);
+      padding-bottom: 3px;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .hero-theme-link:hover {
+      background: var(--hero-accent);
+      color: #ffffff;
+    }
+
+    .hero-theme-link.is-static {
+      cursor: default;
+      border-bottom-color: var(--hero-accent);
+      opacity: 0.7;
+    }
+    .hero-theme-link.is-static:hover {
+      background: transparent;
+      color: var(--hero-accent);
+    }
+
+    .hero-arrow {
+      display: inline-flex;
+      align-items: center;
+      opacity: 0.78;
+      flex-shrink: 0;
+    }
+
+    .hero-arrow-svg {
+      width: 0.56em;
+      height: 0.56em;
+      display: block;
+    }
+
+    .inline-arrow-svg {
+      width: 0.85em;
+      height: 0.85em;
+      display: inline-block;
+      vertical-align: -0.1em;
+    }
+
+    .hero-description {
+      margin: 22px 0 0;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.55;
+      letter-spacing: 0.01em;
+      color: var(--hero-accent);
+      max-width: 54ch;
+      white-space: pre-line;
+    }
+
+    .hero-description.hidden {
+      display: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .submissions-hero {
+        background: var(--hero-accent);
+        color: #ffffff;
+      }
+
+      .hero-kicker {
+        color: #ffffff;
+        opacity: 0.85;
+      }
+
+      .hero-theme-link {
+        color: #ffffff;
+        border-bottom-color: #ffffff;
+      }
+
+      .hero-theme-link:hover {
+        background: #ffffff;
+        color: var(--hero-accent);
+      }
+
+      .hero-theme-link.is-static {
+        border-bottom-color: rgba(255, 255, 255, 0.4);
+      }
+
+      .hero-theme-link.is-static:hover {
+        background: transparent;
+        color: #ffffff;
+      }
+
+      .hero-description {
+        color: #ffffff;
+      }
+    }
+
+    /* Tab-Leiste (Jobs <-> Termine) — startet im unteren Drittel, klebt beim Scrollen unter dem Header */
+    .tabs {
+      position: sticky;
+      top: 50px;
+      height: 44px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid #111111;
+      border-bottom: 1px solid #111111;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #777777;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+
+    .tab-btn.active {
+      color: #111111;
+    }
+
+    .tab-count {
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: inherit;
+      opacity: 0.7;
+    }
+
+    .tab-indicator {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50%;
+      height: 2px;
+      background: #111111;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tab-indicator.right {
+      transform: translateX(100%);
+    }
+
+    /* Swipe-Container (overflow-x: clip statt hidden, damit position: sticky der Tages-Header funktioniert!) */
+    .swipe-viewport {
+      overflow-x: clip;
+      width: 100%;
+      flex: 1;
+      touch-action: pan-y;
+    }
+
+    .swipe-track {
+      display: flex;
+      align-items: flex-start;
+      width: 200%;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .swipe-track.show-events {
+      transform: translateX(-50%);
+    }
+
+    .panel {
+      width: 50%;
+      padding: 14px 16px 0;
+      min-width: 0;
+    }
+
+    .panel.is-collapsed {
+      height: 0;
+      overflow: hidden;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    /* Suchfeld & Filter-Chips */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      border: 1px solid #d4d4d4;
+      background: #ffffff;
+      color: #111111;
+      padding: 9px 12px;
+      font-size: 14px;
+      border-radius: 0;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .search-input:focus {
+      border-color: #111111;
+    }
+    .search-input::placeholder {
+      color: #888888;
+    }
+
+    .chip-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .chip-strip::-webkit-scrollbar { display: none; }
+
+    .chip {
+      appearance: none;
+      border: 1px solid #d4d4d4;
+      background: #ffffff;
+      color: #333333;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .chip:hover {
+      border-color: #111111;
+      color: #111111;
+    }
+    .chip.active {
+      background: #111111;
+      border-color: #111111;
+      color: #ffffff;
+    }
+
+    .result-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #666666;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #111111;
+    }
+
+    .swipe-hint {
+      font-size: 12px;
+      color: #777777;
+      cursor: pointer;
+    }
+
+    /* Karten */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card {
+      padding: 15px 0;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .card.is-theme-match {
+      border-left: 2px solid var(--hero-accent);
+      padding-left: 12px;
+    }
+
+    .extra-dates-wrap {
+      margin: 4px 0 8px;
+    }
+
+    .extra-dates-toggle {
+      appearance: none;
+      background: transparent;
+      border: 1px solid #d4d4d4;
+      color: #333333;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .extra-dates-toggle:hover {
+      border-color: #111111;
+      color: #111111;
+    }
+
+    .extra-dates-list {
+      display: none;
+      margin-top: 6px;
+      padding-left: 10px;
+      border-left: 1px solid #cccccc;
+      font-size: 12px;
+      color: #555555;
+      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .extra-dates-list.open {
+      display: block;
+    }
+
+    .section-divider {
+      position: sticky;
+      top: 94px;
+      z-index: 15;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(6px);
+      margin-top: 26px;
+      padding: 10px 0 7px;
+      border-top: 2px solid #111111;
+      border-bottom: 1px solid #111111;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #111111;
+    }
+
+    .card-kicker {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #666666;
+    }
+
+    .badge-new {
+      background: #111111;
+      color: #ffffff;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .badge-theme {
+      background: var(--hero-accent);
+      color: #ffffff;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .badge-tag {
+      border: 1px solid #111111;
+      color: #111111;
+      padding: 0 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .card-title {
+      margin: 0 0 3px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .card-company {
+      font-size: 13px;
+      font-weight: 600;
+      color: #333333;
+      margin-bottom: 6px;
+    }
+
+    .card-meta {
+      font-size: 12px;
+      color: #666666;
+      margin-bottom: 7px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-summary {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: #222222;
+      line-height: 1.48;
+    }
+
+    .card-link {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #111111;
+      text-decoration: none;
+      border-bottom: 1px solid #111111;
+      padding-bottom: 1px;
+    }
+    .card-link:hover {
+      background: #111111;
+      color: #ffffff;
+    }
+
+    .theme-box {
+      border: 1px solid #111111;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .theme-box.hidden { display: none; }
+    .theme-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #666666;
+    }
+    .theme-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .day-group {
+      position: relative;
+    }
+
+    .day-heading {
+      position: sticky;
+      top: 94px;
+      z-index: 15;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(6px);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 10px 0 7px;
+      border-bottom: 1px solid #111111;
+      color: #111111;
+    }
+
+    .empty-state {
+      padding: 28px 0;
+      color: #666666;
+      font-size: 14px;
+    }
+
+    #jobList .card:last-child,
+    #eventList .day-group:last-child .card:last-child,
+    #eventList > .card:last-child {
+      border-bottom: none;
+    }
+
+    .stand-bar {
+      border-top: 1px solid #e5e5e5;
+      border-bottom: 1px solid #e5e5e5;
+      padding: 9px 16px;
+      font-size: 12px;
+      color: #666666;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .site-footer {
+      padding: 12px 16px 16px;
+      font-size: 11.5px;
+      color: #666666;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 7px;
+    }
+
+    .footer-credit {
+      line-height: 1.38;
+      color: #666666;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="header-top">
+        <div class="brand" aria-label="flamingo">
+          <button id="brandHome" class="brand-home" type="button" aria-label="Nach oben scrollen">
+            <img
+              class="brand-logo"
+              alt="flamingo Logo"
+            src="data:image/png;base64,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"
+            />
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="submissions-hero" aria-label="Einsendungen und Submissions">
+      <div class="hero-kicker">einsendungen // submissions</div>
+      <div id="heroLinks" class="hero-links"></div>
+      <p id="heroDescription" class="hero-description hidden"></p>
+    </section>
+
+    <nav id="tabsBar" class="tabs" aria-label="Bereiche">
+      <button id="tabJobs" class="tab-btn active" type="button">
+        Jobs <span id="countJobs" class="tab-count"></span>
+      </button>
+      <button id="tabEvents" class="tab-btn" type="button">
+        Veranstaltungen <span id="countEvents" class="tab-count"></span>
+      </button>
+      <div id="tabIndicator" class="tab-indicator"></div>
+    </nav>
+
+    <main id="swipeViewport" class="swipe-viewport">
+      <div id="swipeTrack" class="swipe-track">
+        <!-- PANEL 1: JOBS -->
+        <section id="panelJobs" class="panel" aria-label="Architektur Jobs Wien">
+          <div class="controls">
+            <input
+              id="jobSearch"
+              class="search-input"
+              type="search"
+              placeholder="Suchen: Archicad, Revit, Praktikum, Büro …"
+              autocomplete="off"
+            />
+            <div id="jobChips" class="chip-strip"></div>
+          </div>
+
+          <div class="result-bar">
+            <span id="jobResultCount"></span>
+            <span id="hintToEvents" class="swipe-hint">Veranstaltungen <svg class="inline-arrow-svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5L10 6l-3.5 3.5"/></svg></span>
+          </div>
+
+          <div id="jobList" class="item-list"></div>
+        </section>
+
+        <!-- PANEL 2: VERANSTALTUNGEN -->
+        <section id="panelEvents" class="panel is-collapsed" aria-label="Architektur Veranstaltungen Wien">
+          <div class="controls">
+            <input
+              id="eventSearch"
+              class="search-input"
+              type="search"
+              placeholder="Suchen: Vortrag, Ausstellung, TU Wien, MAK …"
+              autocomplete="off"
+            />
+            <div id="eventChips" class="chip-strip"></div>
+          </div>
+
+          <div class="result-bar">
+            <span id="eventResultCount"></span>
+            <span id="hintToJobs" class="swipe-hint"><svg class="inline-arrow-svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M10.5 6H2M5.5 2.5L2 6l3.5 3.5"/></svg> Jobs</span>
+          </div>
+
+          <div id="eventList" class="item-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <div id="footerMeta" class="stand-bar"></div>
+
+    <footer class="site-footer">
+      <img
+      class="brand-wordmark"
+      alt="flamingo"
+      src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALIAAABICAYAAABSg68XAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAeGVYSWZNTQAqAAAACAAEARoABQAAAAEAAAA+ARsABQAAAAEAAABGASgAAwAAAAEAAgAAh2kABAAAAAEAAABOAAAAAAAAASwAAAABAAABLAAAAAEAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAsqADAAQAAAABAAAASAAAAAApSdgxAAAACXBIWXMAAC4jAAAuIwF4pT92AAACm2lUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iWE1QIENvcmUgNi4wLjAiPgogICA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPgogICAgICA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIgogICAgICAgICAgICB4bWxuczp0aWZmPSJodHRwOi8vbnMuYWRvYmUuY29tL3RpZmYvMS4wLyIKICAgICAgICAgICAgeG1sbnM6ZXhpZj0iaHR0cDovL25zLmFkb2JlLmNvbS9leGlmLzEuMC8iPgogICAgICAgICA8dGlmZjpYUmVzb2x1dGlvbj4zMDA8L3RpZmY6WFJlc29sdXRpb24+CiAgICAgICAgIDx0aWZmOllSZXNvbHV0aW9uPjMwMDwvdGlmZjpZUmVzb2x1dGlvbj4KICAgICAgICAgPHRpZmY6UmVzb2x1dGlvblVuaXQ+MjwvdGlmZjpSZXNvbHV0aW9uVW5pdD4KICAgICAgICAgPGV4aWY6UGl4ZWxZRGltZW5zaW9uPjcyPC9leGlmOlBpeGVsWURpbWVuc2lvbj4KICAgICAgICAgPGV4aWY6UGl4ZWxYRGltZW5zaW9uPjIyMjwvZXhpZjpQaXhlbFhEaW1lbnNpb24+CiAgICAgICAgIDxleGlmOkNvbG9yU3BhY2U+MTwvZXhpZjpDb2xvclNwYWNlPgogICAgICA8L3JkZjpEZXNjcmlwdGlvbj4KICAgPC9yZGY6UkRGPgo8L3g6eG1wbWV0YT4K1LoGNwAAKvJJREFUeAHtnQu8XUV18NfsfR4395IXIcgjQCLh/ZKEEBGwIILPFq0/tAVaReTV1nfV2k/t5fu0tR+U/qQ8Cli1/kprQdv+qkX7SQVfBAIBBMI7EDCQQCAJedzXOXvm+6/Z59yzn+fea0gu4l35ndyz98ysWbNmzZo1a9bMEZmCKQ68Cjhgtq8Nzsjia2dIVDMya6Apa6KGPP7hERHjtg/vq7U0/PJwcQHf++2rtdU7o10FDB2r2v6KLNnrcLHyAQT2BHLvLhJVRIIRCWtrpTl0sdx94Q88lsXXVCV0h4qrHSwR8p0EFwxKrfdWuePszcnXr9rvx102TYb7/lCC4P0itkfaQ92E2uRHxUXXyIoLbnnVtn8HNwwBnAAceUmf1GafI85cTIfsKk6ViH60M3RMmF3EmF35EkM00CdmxgcQ8I+1X8V/NW+0VqKh0/jyQDrtVfoU9vTAmwMR4KViqsHopKWCbMyINBDuKfiVOTB+QZ6HRqlPfy8dcZmIq4rNaFglwflO6UyRYa9D2COxDeSdzyioIFsrlVon72jaq/TLYDgd4Z1N6wJxSV6gml34ooTRi6/Slu+UZgXjq6U/kLm9C8S6ftRHlWlwfMWmcnU4YOweIhU+GZbrrGaa66Upz3cyT32bKAfGp5EPmtaHefBupsB9CzXxRGv9Tczvgv2Q4f1GbWPPA2Ym4wYR4qfE9q3/TWTLy9XmjHooQRvM2kVc853MgSUZpl535YAu9JwcKDbaN15TtHIbNbEqayW0q+S+P9zWFcdUYlcOjEOQzwhlRrAXQnyo2GZXZFOJJRwY6UMbh0cwo6EQkspABdmskmbweEnJqdfj5MDYgrzwxIpEskBMMKNQIxtQBFX6wy/0tGO0d6YgzQGEWA6HN+m3ThcbzUfQ1FOCnObMhJ/GtpF7h8nTuweCjBxnnAzGNHl3H+64L6Np1uEzbsi0cNWEqXg1Fzjiqtnw5zg+h6CV4WGL5TE/nxc7tFLuuxD7+KJXMxd2eNvGFuRhG0jNzcxpEyXNVNnMGP6K3PWhG3c4pb+uFVh2PYPwZlxuT0nU7NgVOotJ9JzYyu0wsvP+17Wdk0z32IIsu0GiVa7nwbElHdgn8wlTb0Y5sPJDG/h+0+jz1JcdwoGxbWRfbVCiMVi5uMrQDqFsCukUBybAgXFoZLAZvw+dR+tt5nDHujI0XsNWZzEr9EqtJ5Lmti3EJLyUJ+ZXfDP/6z0yc2iOx21HXgR3ctstj/Sgv54us3adKSPhsIw8/ZKs7C/Y4swXe9nfnPbNPlnfmMlCuyK1F7bKsnnw5L3bt1O19J9Y0A/OkMFBkeqCDbLit/myA3yu7XpG8BBEjUG57zlmrf7tkqPMMrrFbu3cWUN7SNUFUgn7pBF8UEzlY/nNELNeInueVO39vmQ4zUqPbJJbz9nknxdfg20dfF6CyifTZbVa+wxb1KfJHR98sFVr58/Cy2fI7N7fgoXvYhF5DCbknvydpoUkMBskMg8T3vF9Bth3Zfl5edNGt9PnzthdKiOsrlpQrUXg2yLL/FQvctTVe0ulQruCM9ipxL9LvINxy/mLzX/eD9vF4r8+yu9oPDPEmdi38G53ytHJ7g4J3NWy7dlbcgJ9EsFVL+07WyoyXSQ5aRFS0Ri2EgYbwTMg9WmzpbF1l3R9rTwytEnu/XjMS82gC8da+GZ4ejptPwaeELBFuICYzTiLVrKgvEG2Df27PPwn49/uPo34mRdmvQW+En5gj6EWtSVBGazDhr9ZbHCtGPvQ6AA/7qu7Uvd0aSR4S6fLwOCArFzP7mR/xiPgsYksvXyeNKadLhXzdmTmUN7qdn0FXIP06rPUfxv9+m3ZMvAzefwjw61S4/5TIMh0wLF7LBFrvgtjEB5LnhCBsLUCrGpyaKUQT7aAxZ8duZRG/43PO1FBXnh5XWb3vJ56PwcjTwZh6LfDve+Vqjy1ag3xMQbtE60iZOMrMr36NQZPLC0qQJtfcwoD72sI5iw6O84fBCysoitkxXl/K4uuxh1Wv4TAp9N41yJfkStuHZTmIhawP+dBxEetzXwfSZ+mzkM0RCRuLvkNE5pzD+Nf/6LsP+tbcmNCIy666vUS9Pw5eU9Jbemrt0LM4+D5EvU/A87/BQ4GbUKZeo+GWc0C8S/l7ouul/7+QL677xIx0WX0xWLK1OP80KLN87xXj4jn0Y+k2fgcgnHXqPBpliJYdNWR7Nh+gViPt4KiL40TOgNtn31awubnZFP4H/LIuVvkmGv6afcHoX+O54Pi1YWrjf6L//6IOl9IVaUzqsiHUAKfpE8XQCuxJihf3y+keG+t9icfF6lWvknM8F/InXPphwQ/U0jzD8rVPASVANFES5heqESYXZEQazntTYaj5mt/RAmfOBzJVDmz/h4G6fV01pthTOi1uO9gFR46SRuvzxp0Y9EIulsW1r4oW4a/LMf/A5oPWI/IhQZ63QwGREyX4a9jMAZuqyy6an8J6swSKsRqFagAKV6tQ7+bBdTxAdEOOOyGmjR3ORuMXyADQqxWRyK/L+8OBteZsnrTIhLbYFg7oHXsUR2+tPkTQlP4LIPsKepZSIGD+ST4p/nIY0IViLXQ0Svf2+sDcPob4HoDfuf6KF+8MEC76hGlzQuIeZOElesQjON9G0gthKUMNFO7lv59F1NEXx4n7bSqoxxhCcHfSq99p6fFwVvlq8nQ7FQOMrCUmVWCqySoXUrK/tCIXMFzz2ulu8V3pTt+j4YOf0dc/bty9KZ3iCq2cUKxIGthbxe3KtMKSyGZx3/vlrkEyw2h1AfeRCMuQVj3jqPDxoFGhdo2ZjOWzpLhkc/IGeAR5CfCWTvayS36DL0SBQMSVk8j7XdjocyQEw8UDUU9isGwQKZteBsC+UcwXIU7k7n9iBA5dyyEvEFOugUVBrzu69iu9hDe7+GFy/OvRYdrWtq3WuqNdRTchwH7GspSqJXuO1frip5GGPEvu3Phy8X8PTgexGPwxUfWBYfRhovFBYcoOTk49psLpFn5EoNpMfShELrg9IMjmIMp91lchYcyK5A5Qav/rjXYNJKTME+b9cvR6mfBaxRJGf+S1IHCKwczDyPgazKrdooc1l+mRJMF0TWvBDj8Jeyy8FOM3r3ijp8AUX50j+yGMJ8hq158mwyvU7+ttivRNs/7SIIGtrZBu/l5rLgSTTKVGVhUaKzqmQjU67p2gtZv3G4IzRGy7ck9PVIzvBdaaD+UQaYTdAITYirs6rjyYF/+0slpGUBQGgi4CvFJTNsfRlbmTYgvKswueCMW6Pvk8OsYKAnwi+fBT9DGxWRqDfhEetFXPzjYYq+40+HLTPg3tlRuGfkUPHg3QqwzehHW8nc6eIyZQ19dLr3zDxDpT/RlcbExMxQXexnf6sKsR96CUjox1sS/Im7X2AfZPQvzhCkOu17/tcELSpM4h/ANTGtHdxcK1QoRiyg5Fzvw1LyQtZEm/zIRmJDINquCCeiAFIS6Q0L8Xp/NRtKeRyPOosxcbxvGia3/VdjNJj4LEOLfo/4DutObKtx50AFm3dks2DFdEoIQYnpI7c2YKDPH17YWSsXnHBGQgjnU3p7sVJf6tuRaTKDgQoQY02KCQtxGpKZSUNsfmfgzOWweXqvuUC7ITjWaZzwYsh2SRJrM4793y9wpaNjNGsFe2nUatq1T70EnLfnNo1RB0fSSPLFGm4aWOQyti10qcCFJhgqnrvDlTbyPp/9kHcnvHpdlRe3eyEf/JlNLvpPHCbHGzZZG1oUQWjpbNl7Y4CaTl9CY2jl4dZJ0KnrFZVmfuJNZRC6J7Ul9P1FQpRnuK5Xgt+ToXaEH0GnaCt6JiEE/UQCfswdS6lgG+vTSQeA1vv1T1g3Kg4lWks7v7X68KT3RcWOZGAWScSibHBg0BmaLZQuaj3PD6RpGn5TrOlWSL+Ij5E35mkYzFn4xoZN6uJAyS3PTd1uAXYhQ6lYuq2elycthAdkqEIEhrqG6WJq6+E1KCGl+mjcz/FtdZQfM+n6buAgXpdvTvQZDtfOWjgFlg8Mtpce8cNUFulB2eAEKWm0M/MLt5nSxhKegGJiOmcL1EEMbidbdpkP/6vOY8Vm02zEgpDbXV9O711GQhzvTQlsRcZoLfozyR+tJ8kfpCXRw87cEghAFUD2eQViyUNN+Ut63+O/bAo8LARqDUIk4T3r2RLuXQ4F2wuXx4uX3SF91kfRU6BS0wwiIguonYkM8icy8IDZ8v9RafuRKZKU5vDWZo/S7g5PGEllXOR6fak8KN22lBer3fQD784v8vVWqw5xrm7Y3i433wNw/xkxAA6rWaYPvGFbfbn/8009TJt9TiteZFxk0/y5BczmLPxZ1eBysdg5TZx50EC1DA/0n2AL+scIPlpI3w3mqMm46Fs0cedvf1eT5WpUB0xHCNN4GuMDrhRj+58mMs7ffI0gG5eCiexnM/0Zg1rP81UFzElqdBbLBxVhIO6iVP/YwbGVmihseEffSSZgzzEx+oKep8k86aO1GNiluo62rEfZ58Pp4NPsc+gpPTJumgqLtdjh7JrICLwry6OBz0VbMhe/hS/4xtGzldMyBDMp3sSjEK9TMy6P3FJk3SzU4CBNpE59C4vMFtf7YIf2MJ+Ug3Foz2OQoBDgVEvV2x3lrCpO7vfTCatE8dgncy+Qk0ZlHCTj/jCw//78TiZtxAV1G41fD3CvoSLRWgmM24hgW5oCBY75zfSVxca+9wvWUvUruuuBiXjpwzUTwH0FSLuGDBkl0VGwG/IB0ToWft8IjWXTdj1i99yP476DeDnJfzGGbo5G3VFi8YTb5OCDNksCpSBybTEwdkM2mCJKRSfb1tP+Lzalf0parKPhVuft8dcm1wF0hS776bsr/JfgOTNHTzqLIdZZomv3kddsQLrsYVqtJkwcVMnEPIMifkfX1H8nqll/+2H84BqH7a9p0gp/VSoXZNNhg2h0f9gkIKrzIgBdit5o+u0iG1vwotYF07D9+RaLhv2IAxB6OVFHaEFT7JIreKgt3vV8eZ9YvgKwEFWThlbeXi5Pok4x2KsmXeg1xDkkxdaYLi2mREMZYgLYwcn8qy2fdnCqmDysuGECGlvHth4zobDI4dROF6T0rIvrs7Cqphv9EoVh8/Fa3+yGPP0mZzp4GM4QW4j1hqm1QgW666xGOR9NTrqJj2jWYF8M9mBVGTTH95MEg8Iblbahaljp4KAZ9z6LPRdfK1g1X5jYadKTced6/IXiXQvsvoakAjdKF/7wqc5mB8J+b+fCAqwji5ncKIAYGTWzdX8hz6zpCrBmWn3sXMxJeDnMPXEt0VKe0/xYwyzQQ4qAem1epZGhzdgAaPiLDM9JCrPmWv/9FafR8nMXhLbSFhVMWoNdatHK9zBTLqcIshh37HDVptGn5UdtVaYcEG2D6HaU7O3aYURk80JbHdsn4r2pDz/AO02PBHMQseVTq+69O5R/a9jwD4ofxNJxIMWaQjnsutzsWmZ/RKT/JdapqT1NlNhihTbpmMNjzWeHSDmF+M2zWWLcFOslXArFtyrat/Lc88pktJblw3jW/xcbFCgbFcPGYUCEizED90FJR11kelSoEx3a/bd4tq/sZXBm458JfwJ9/ZvpfW1heszuQBHICX5hlM+DXIu4GGRj4uax8b4Ggkl+PegURM6N7MVManqk14Q6TPssiVfcK8jA+jZwvt/1vPEMjTAOXOf5DZ6uv1bknSysZDCwaZDivWSgZ6GKLfWT1iiQhCFQDPiu3npy2sXr6tjAdrgQfi9sEO5zRgaC2bBruw4yycjv40YKJ/D4XNmWEM99qnAJb4llQTahXAjjZFZcatrrDVOiMt1R250bI8yALp8dS77MPt/4xdqa5lUURuLL0tDPrzqxbyBMCnRVkFfTmCFr3h6wXnm+XKPj7H+R7MjeAfUZlNTHrTlhMRtSVBPBbbudx9l9Fed0N+p7/OeXvzmtl5VuF6xTwSs1bk8EfIyxrebfqXp40nf6r7n6Q4WbCTrYu/kThEvrjDJkzbXlpRfWQ6dGw8CsgX/E2QgRZ7ZVkp3GaRb0FWdBoN9tUwXs6nZ/JX0OgisCYXyA80J7ET3W2eRCvDkNDrqVDnqLz0oOJnuYd/mOZL+E0dhqbaxBmNFQSj1bIsxEWzWadzHpqPIvnuynEOiZT3SjtxMwEsi/paMtsHs/Dp9C2j3qzbbRM5suKC1hA2xXMXptpezoxNg3n8ZKNGxbwSfDmX/QYJt0DudktmU+/38pCzsj/gH8wxxPta2sOl9f0FQpyutIs4h32rB2l6inYTOPQOhMAjYyrVt9Ch7wHYUkXNAixVc6pbFTV69EBNTgMwlkEpoZWk9XQc0QHJ7Zk4Ob6eIVsaGd18DFp9twP/lMpV/covbYN1WwgWKj+/3i/EiI2kgdTI0GICYknMK+VJiaI0VmHCEIjbMsn8sQ0qqpuyK0rcwlxcuL/kOCjqKGCr3kzUsYbG7EWMWy+ZLWl5lZBdo/h02dGGgNMiLY0p6NEWDAmyPKC7OZ7XqgiSYLid+Ze2WrySiSZr/09CLDJLeaNnkrKgIsOoI5C198kCTIE+gYXDq409RpSutvgfvgdj5QmjvEgOJEMR8JHCmtft0EZizfA6HVHFeIZMhrZEb0X+NDBdoHO3wr2qg0egUm/7V96odJFWbAQ15Vu8a7pZObbHR/ZLMf8PZ2q0747vCP80GDxiQeCJyZCkGsPY7Kwm5gZcFbQ3O4g6FxFe1bRlr3TbaGOOGx1phx3XE2W3YiG6gIjWzdKpQ9ThVnH4ONNyJgvZfCfC5s8LmAQJXnWwmnMU8yIYwta2HiUE9/Y9tkK9JlAovxgbBP9MJ6TvJnWTk3+NfIkMxtaP9gdJnQGRdydaP2BV5ggJ4lPfteIp5nTD2SHji1rDm1KE7ursgBNuwuRbrSNjvCCkWUmSNS7olrXp1fTtrBBkCPiiM8gou3GzIKjsXmzVGc8QDnKeD9RrKmMOZI72Q4Dc1qQld6R8Hb857dR56E8+fnZ02bYnpbgJDr1cjGN5QjPsaM4yejziCxAs4HXfpM3xBE7HZydTvOSqIJh5stI31zSnuZTDgfsvUWe2IB9G/qpSBnRAS9k03lFMFSLzk4i30h35jmpRvlFXiofDyM17uBo4gcu0vzJOhMFtb8C84xseyndH4ksqa+D9Y1SG1Q342shLTGDevxzWN32kqa8SlUYd0AK0yQ9qAAfc/XxMqsX91b0MxY5VyJTZ8O0I6CIBSF88KF+yo9UG5IE00A0kqniakuowVjD8t7NkSc2op0ycN+fDuArfRzhwnfelic6wGoAOBFiGsmVBb/oa/4PvYTWTfDb59P4Ynsk5ZeRnnfVGUJjDTuQET7eyN1DnYR1ZrrCMLsE1ZbmzlaeefZx0NjTuqDNQtx2XIIs+NS8yoIKmrDQ1fOXY0EPBxPUJag7UXlMxaV99JxskJnzMtNScXa57wkNtKeOMJOfPteYaYtzQPpztWe4V4J8R7/2WrjnHPzK36ZDsX3VPYVy0Y/fvSsV3A5lmkV3nyzTp5bRqwqS4NC0hg2UWoh9lwU0TEU9CMGDo0Lp8XGXR1BZIgMWM6AAwp6fUNet0Nupy0+BLETD6qnUtz5O12j8BO+9cLE5we3SEjbuJd+9qXStygsYu156jUCJyylFkREdhAhyop52Bt2eT2m3doL+9YI8yAmnjOAk87S+T984HNuv44h+80U8LfAmGpCejePoRC3Ur6eA1GuVzq+PGgtd17jnQ3ONnHxB1uD1XXu00/8vTNoDpziNUeZ2Aa+9ikjX5bTaiH5ZndYw2nQXTmNw7FaIeahKxJn7RS7N2UXQdIxyMZd25znr0OQs7PBgpLQyTLf2ZPIzmzRvpW0MkCS9tE+DjCohu2B1NFATE8WqGy1RhXacBh6xUj/qxT0SCcVfdfp2HBsqAi/Eaj+TIwVaH0IZwfR6dQymk3XLfuRRIzuDJoUz+wB+td2nr51IIU7nFx141qg7FsvyYJJRvsIkd7MU7Nhn9fM2Bh0jdR8U6CUwaLrXpN1qVWHwW6nq83XqFUgzx3smNMbWxwWgCTLtDYI65w/V5sxD3W5hGxR7FZ9qu1xsi++Djb5Ullw1L1+IN43KT6HlZurs7OR5rRzuhjZ/G4yHVnsTQtnBq4iUNOd0IYhWNssRdAZRxkRR88JUDpRq5QAt0h3sOvAhyGmWxGXYFvfxGn6qyqPxPve82zuXse4JZLGVGnG5bLkX2h8TggKl4cvT31HWpRkjnjxB9lMHwTVBeBa2IKcfOrPzaJu1+arpfIQUdq9owI/9F/rqLHj5jyRkGcQzku4IrMebPIrHfyHJ4YkINGimAFacj2YMnqDcWnB0MnhhImLMVY/uvEx803srnL2ZatXHmkhgprb2BFAtoV62ugOENZGuwu7sfIT3eBmO8GNHaGW1UxN1++mU41BGwyfLOrdVZWRY7DGFZ2bkONXPVHglMuZWLPTIQFiVqDdRcaIZya/Dm9XzoyvuichNCP0V2bLn2Pg7dRFuWiT8CIlfkBOhmYGJEJQpuj2PSodqG4Lhrf19iMsjU94bvWrAPUoQyhVIxZnkWyornjlbhsJl9HdCKtrF6Wx9H3hGZwRZx4GeN7PFGlm1e+gQSsENl0StAhcx0DjN3T4X2K6u/bcyfDu+2lugUYUlfqsCZQIWJpW34nHR4003kY7rKtGf8SB5PSeLiQBzOhBW5UwQsa9hUXiwHHsl/uguUAs3gmMjlaoJkQDocLgkjT9pneGJZoOgwPRJtZcpewywrjdebCHOoB0bfCbw1nvlpeHxyZoeHnbQYzKDxfONbfhGuA3TIlf7+JCPTfEEcyA0PgqscixMPyAnyLEQc+xfrpRq801y1/kf5lTzt9g8WeUXA91qc9gfKshOj/enepRSUR1BKRcIO6K7Vg+m0McCqUH7i2QEgS4C9Ss7FeQKvuUES3WAumgJA+R4Zok7SPsZA7iDIU7H1WgWww8GrGOHLtNHuoESVF5L5Oi+nYIF3zav2QpuFqw6E2XbrZsIhNzqlQdZiAftHGm+VM8m5Z6b+KIDH7eRaEQuV/qF4ldv0VBzfGUGd+2F/NkgyeT3bYLPurHCgjADmcyZ1B37qBpgKfQm1R+NVoLZBrXRDVLf/FlZdhGr8XGCHwBIUlNdV/6gWbqgpUOdnv7oL273Fk5ZO4tA6QHLLFh2/XCplU3xevzeNX+OMCZcYKAxIUf3q6fQLRzGbKgtjeZMVG+w29UVh0pEBu+mPMFGiXRPhlU/+oIsRalnvSjGEXBj+FGiLMReCzwoSdpSmThJUmf7egwIwr3pGwQtN1DKC8Zt2Uf6Zo6t8RWLrewGj/STlot4cHKPykjhgjbLsXKCXtYU7WCBcdy5nNVAqgFFHuf9dbLsE4VES98Q6++gmHb1WASk2ayNrHj1Djvuujju0GLtM+8IDRFdjU33UkoheFeYnu5mg+Tor+NJKAANCTX4jU3wUNo0QSsb3dRxS9HMdzNu79DGj4K210WH8eHUNWZNED6WTlflQ916bKlsAI4ikxeov7Po7LzHZWXVhiaiz/O3k6L81yNMYcBiewxQGkUvnEnQ74vos4acKs+z+H2Gg8UMYluPA1yVcNMqJlkG/IAgUKuvQEGRtVgYMjh2wCMt5yiQmD1gYge9H+kaPhk9JENrH+gkZL5FVV1wzMlrLp8PO5nRrL+UlGO4t6vpiM3F2kcj4wyLJo2SS5XVziGu11QOlurIwgw1nUdHzK5lgyMZLOQFx2+AvJ7Bh5/bu9oGOlqN9jtuUtLLXxybGnrhS0oYVNAYfCaaL4v3RCC7gQ+BRJCTgubL63b7egY3gp45HuI9LIR4RsE+Pq6kDH18LP9o+gY/fEZYvZARN6K3QMVRgx0s3nxyR6O28sLZydX55uzrEUvamWxDKzmQh2WD98928o8m5V7trBfa+oKzX0FI3DDHebrdqWY0CEbjawtAF1AKWa9FzHsVcHaHepjGS8DYbeR5Oj9IFIFj2zR4bUlJgv5nP8MgYoPD26OdbF6Ym8RkmIV8OIWhWjehQ/QwgLrZQqc3CKmtzEyU6EiDoRlU9ySqjsHfBUIEVdcGecDbQDyJ2CcZkPA3gdv77KszpSIn4R1iC7gEps17HW0/ir7Jx1R4QQ6I+HOraVva/aSCbMz+XAazaMwLV467gbWInIKJRv9kBot6tSJOsJQcWEhws6QBk/HaB/yUVUxgtang2yX0U5mUA3VT0Sxb5M8jzaEboq4CwWJCQzqzoDMHHgRLOGTRlrXPznlHY1ZRfnV6IHituztkLSR4HJvfPZTFTnsW0ON7InBr+EtEXFLY+O44gOA48tMNrGNrV7dDM0Kgto56TgyDyASYTUncIIz5+D5MaJRDQeC6amNnz6Hs/OLqwWd0+5rZyHC5YxZMBXvXfYCrGrqbL40N72C9gJmVDQWlP52DJ/Dt8Q2YL3l45QmytSx+jAb3ZIz9FvG6y+XkdBqMGy1hlqTapu8Loq28cOAFcM1ygbDDaEOLLzkjDPro9GS020tGhvLxGu36myOYJbpdnAE9Ryj6y04IlEUzJn3GsQ3OIFFhJSjfoN2SGtujYgGkV391hQoxE4VTL4IcYV4QT2zVRZdpm+cjl8WYyufl2A1Hp4RZLzms781lK+G7UYkzaH85BTb4McKWX9coSUH4dgqegflS3Ial180j06ehf3auAr8JxiCx1XWsEwo7fXwryRzml+WFFw0wdQZTzCQaag6Sp4b2Je3JVE3KBGdPIv0PirVxK7c/2Ik/tYjnAbEYNipmphavcdauwQ1yuXACkBkWkYZj+sO64OGSlSIIKxvocPVHZ0C1FruKDa4BCDiwK0a3pAmt1Ix8LDgNIaOObfJA7fREf2kewx0YRg/rdgGNTGvqlnAyj39AKeBtqEUPylD0JMgOQuDQsol8fgKrvIl335JFG74nwTUPQdMc2WBOY/Gss1/epEgUh+6aVDmeZpu6vmBBnPQDa0XsuJqQQ6zgOfiKb6RuDF16HVc4yKUMJMyXRrECM/IDTtwzWxbDZAkyfmTiAvQUhMadJjtNtzRMBVty6A8g+X+Pkq2nuUPLFUzh/6EsQddFZoXmxkcdkOhykhij0rgDjT4rg6CpK2+maI3O112sJPgplEFAzEY5sLuGna3XGZAxlc1ZgpDYineWtvtO6Wif+Hqt3dCYlENr0owO8F03CcIKC6Z+Bn6xVsJXjTaMmNo1TkFNrDboV+zvqDGEUP4MV9+S+DKZxGDRrF6Yg/0lrH/Ul1TqvdmhJCXp8anp/5SvERs+Ym6GzoWcfoHWRBntY4NnxISXSl9wriz+ewKlAtydjnvouDtPf2ypyCGh9rcdWU9lN/vIuHSto0+TJMiesbqowlbEjEiCZ1gT4ZYPy+LrCCJq6vYucQvRqUy9p/IeISoT4hYifANeIFJ2ZjsNzkRMs2WweXMkvTPwY/vYiYwgU0iD02UYN14JRANNCXo5ge2JTAsyKx46Dtcfl84EmD6JfoYPDGB2AjWMOtK7H1KJJFOugTAv3jMUDITC2qtDw1wcyCFUXzgtyCELyuEokLr7L4TsDOreAxyJPG2MoPZRh+3n5F+y+67L0JbMEsj18O59vMp7KdoKy4SHEOl4iC+m7/zYLelTNStc8zsy0lhTOoBB1JnWk8TsjO/Gd+TtaKc8V7QfDBdOB+FFOOr/hVCAv2PX7Hfo3FiIPfuV9IJ+UE2kzvTCi/bIrzuKgQZvlMBKhMQ1EUS9XakAvx6nKj5tU4Iw+Vp3HFteFat4Ek33g46zdSM6JWNnevrb9ZOPQFNmpL6uW70DqDTDTJI9eOtJYGqP6kbuuPBBJJWIvXCDjp3xA2QZ4ood2/iFvG1huvP8exFMTJNyM8ALrg4Wvy5l4Cb5kCTIO7aa1Nf8uty/W/mJc8pMkiD7TkRgIrZtZTVMTZIff1dh1kVC++OnHRVwZb4GkEeMUL2eK9kZfDfcL+HPlJWpbdV8mVVxunZW9+yOuYLFos+H7e2n/3Sh0afGdOWpqpE8b4ndYtZX1aMavUirI6xe0NHWXquOouWLbrvXZG6Xrd6eXg1417VBJoTe84UFH78wpWC4GN2f0Mb8SbLPJ5b854VK9MalR0CgA6Yb/A19qy7MxEjtlr0kzWtjc4VsajxcejVEq2ie2SU4X97XygU6Kgw5nxXcWCjIRRWqEDsVMncb/fpXPGRWyKq5OJ8WWNxIJaAaVaPjuoEKW6HW0X4hHNOUzr2cxBmuUZaZo2B0GgagJfAlUPOidWg1SYc6B0ch8TV+RyqmwUhfuQiNRAwSneFSBnZc2se2tJDf+cEnaMPl8PBJHR9jgheo6HH4+q+0jQjEMQppTIze4q9afwyJL61bJ03HCZxm41puvuqqjRXHOFpRWtX2JRikMqJTZfgbaN2nsuuiHHIvxD6o+36pBZ+llSsgH0FO9KsqMUfgvA3fisY+FBMjh8a/mHB8bBsN+NV2rtaYCUpguMbRe7+YTBA2mpcdPRZjEbauEFKalFufBW0faRvR1sqfNKBlEdDaNojoBgVC7LPT1RFb+22468Jvs7i6DGFb48dcJ6Wdo/VXRYSDqYG5RIZ772aMKH2luUcL609G2MalbOQghGNnHy2nX1SILXfdifmY/OK5tam0koexBTnaxlTMvKKjMvdhdmzbfCUV0AbdwMiXxQDG9g1kc/QEw+nT1MFKn3xFoH1qKkzLcg8t/BQ/aLMcxYMdi5vKX9aYwk+MM7tkwumLuFynbsWvF0qOBQ1vQ9fB0ymrbdBxb6i3McIALIFKA9ccl/jp7Tq5dnMCOeQsml4zwIrQt3c0j5pXxElU1d+vXhE2EVSpj6ZjcgS4FdbOLhfkETS2usH8RecJ2rUdRbEpKy64Gi3/ccqwG8kqU3nj61TBo63KBhPqyZkv8PMW35HqoC4kx5aZNmtWXPBl7ODP0w8veH6035f91bq9Jra3oP3PlrvWYM+XeGgyOLR3ukPvMNPVLs+g5u/mk8kLgWEFASyBoWYk0+pP58uqYBLEovcX6IWJ8/v/U+bu/Qk68M9Z2O/nsbW1qdpmHLIBx01o2C8Rynm/T2/gqw0qRJPpTxlk6FITnDmcSjKd7nH90vtpPZKi/zgPVn1hgIu4ubeiOaujNRWn2p/EQlSHy9usV+W6pmqRNL+0PUF4H4KjR91ZNFliMhIrdU+z2p8VXFhc1SXcuJM0kx1C7txamTMSyWpyFEGNi2nEPEb9M1H2Kr2tXLy2bPv3qUskA3ed921ZciX+3+rvUpadNf2tFA55BnpBTPN2ZohrpGfLbfIwAVz+x40y5duPsaZuP3X+rrjgcg4Vr2AgfRr8/HpUVc0qSFPFDviJx/OWd9jVbuRaGQyvlpXnY5aMH1oYxixAvjZTsnmzwpJN13llPGX7K7J0P3yKzffAxOMpoi64AbDdB4bvydzBn8j3i362KpaAXK1dX4xJM6W74R2rfFlZLVeWpgSPJ71rw7rQPRbNirc/wL2nmz3MFrMHZMWDDKqERtSfR6uH19MEzljqkTItA/gJrHG9bBn5aGqjI05t/e9xL6Ev30wBzkFatuO9CaUxxvzKlfyU2wxulju7/MRZCl/6YbyCnC419fSbyYHj+G3C4eCfEcYTYEDHxPDmQPNKZrHPyb3n6GbSTocOMTu96qkKf+040OQ3TwJ24LDWc7Q7tt0H/Y8W5pJ2xouxbeSdQcVUHTueAxqE9fS6PWV4+jSpNdIzscFlt4mAnEfOxS4eNRjyNOkdG4b77bxJ0bJxNZfauxr6Ot7bhPKYt/tNfmRtN8opBK9IDjzGjfVR/UqpsGiP3H2pTzO4X6Y3zyReWO3jEsDGdfZEPhoQlMijSyCu2wrkSVmzWV0ukwJTgjwpbJ+ESqf1cUsQ7h2nV4pxTtD/1ISJ/5oKAf3hKcQL4xYsgSV7nUi5N+L+QCMnBNl7lbgEsTH8NAvDvFekBN3L/XpKkF9ujr5S8S17r0a+PcMajc0cFcTER92XehOpC34PFxsaNwPHfPVw8n8e78IBmRTKqa/bLZeRHnUbThpM2ciTxvqdXjE7g3pUSG8+0ruHE1pVv+vlNSE//OOCk2XxtTfhDnsc4WZThhBLZ89gAMzH96+/z5Im3PvCzfdlW6iu0kmDKUGeNNZPQsUV+Yk0mh9CGPfN186CTS9JNwFXF/DRcO7YbEDI0djtDYxUQbSxix4gJOC20V+BSqXvvIcp02Ln8Xrya1q29lE2Itj+5RRLLpRDyVPNjND68EqNP9LoQz0CiJAXgeJwcg2x4hr4PqkwJciTyv6dXTm7dFV+r8/ZB7F3CVfdjvp9zIrjHg/5DmEDk2pWaCumBHk7+vLXsugdFz6Gmr0Eu2HVr9z9XogtMSsRsS+zi88u7mTmYORMwW8cB5797iMy7+0ccA2PQpi56Ga8HCCjj5BzT+DK+yS29s2y9v16tnHSYUqQJ70LJomAZ7+3Uua9k6g0bnsKwnlE3eFfVo9ExivhpZyJ2//oo94rx62iDfNRjl39GJOiPJx1Jzdr3GNxJ9M1Vd3O4sBJV+4im2t65P/3CWY/jhBX7g1R74WKBos8vfVIf9bBcfra2BtksPFTWcmPVL7CYEqQX2EdMqnknPi1ubJ1ZD9OwMxBqDne77ZJb7hONk1/hp/e1RjsrLqeVHKnKp/iwBQHpjgwxYFXIgf+PzgkzhH3VsUaAAAAAElFTkSuQmCC"
+      />
+      <div class="footer-credit">unabhängige studentische Initiative<br />Studierende in Architektur &amp; Raumplanung an der TU Wien</div>
+    </footer>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbxQ81wBj9RVpn6dsY7jtC-xHAJIhi-xk9-vTipgYYU_hsBM5Yl4X-FCCQDHfwX4ltO1/exec?format=json";
+    const SNAPSHOT_URL = "./data.json";
+    const CACHE_STORAGE_KEY = "FLAMINGO_PORTAL_DATA_V1";
+
+    let JOBS_DATA = { jobs: [] };
+    let EVENTS_DATA = { events: [] };
+    let SUBMISSION_DATA = {};
+    let ALL_JOBS = [];
+    let ALL_EVENTS = [];
+    let hasLoadedData = false;
+    let hasLiveData = false;
+    let lastPayloadSignature = "";
+
+    function isHighlightEvent(ev) {
+      const hay = ((ev.type || "") + " " + (ev.title || "")).toLowerCase();
+      return /(eröffnung|eroeffnung|vernissage|finissage|midissage|opening|premiere|vortrag|lecture|diskussion|podium|symposium|buchpräsentation|buchpraesentation|talk|panel|kurator)/i.test(hay);
+    }
+
+    function isOngoingEvent(ev) {
+      // Highlights (Eröffnung, Vernissage, Finissage, Vortrag, Diskussion ...) nie unter "Laufend" verstecken!
+      if (isHighlightEvent(ev)) return false;
+      const extraCount = Array.isArray(ev.extraDates) ? ev.extraDates.length : 0;
+      if (extraCount >= 2) return true;
+      if ((ev.type || "").trim().toUpperCase() === "AUSSTELLUNG") return true;
+      const dt = ((ev.dateLabel || "") + " " + (ev.time || "")).toLowerCase();
+      if (/(\bbis\b|diverse|täglich|taeglich|laufend|\d{1,2}\.\d{1,2}\.\s*[-–]\s*\d{1,2}\.\d{1,2}\.)/i.test(dt)) return true;
+      return false;
+    }
+
+    function clientMergeEvents(rawList) {
+      // Sicherheits-Deduplizierung im Frontend (greift sofort auch bei bestehenden web_events.json Daten)
+      const map = {};
+      const order = [];
+      for (let i = 0; i < rawList.length; i++) {
+        const ev = Object.assign({}, rawList[i]);
+        if (!ev || !ev.title) continue;
+        const cleanTitle = String(ev.title)
+          .toLowerCase()
+          .replace(/\((?:de|en|fr|tr|uk|bks|ögs|oegs|deutsch|englisch|english|französisch|türkisch|ukrainisch|spanisch|italienisch|arabisch)[^)]*\)/gi, "")
+          .replace(/\b(?:in|auf)\s+(?:deutsch|englisch|english|französisch|türkisch|ukrainisch|spanisch|italienisch|arabisch|gebärdensprache|ögs)\b/gi, "")
+          .replace(/[^a-z0-9äöüß]+/g, " ")
+          .trim();
+        const key = (isHighlightEvent(ev) ? "hl|" : "std|") + cleanTitle;
+        const slot = [ev.dateLabel, ev.time].filter(Boolean).join(" · ").trim();
+        const existingExtras = Array.isArray(ev.extraDates) ? ev.extraDates.slice() : [];
+
+        if (!map[key]) {
+          ev.extraDates = existingExtras;
+          ev._seenSlots = {};
+          if (slot) ev._seenSlots[slot] = true;
+          for (let e = 0; e < existingExtras.length; e++) ev._seenSlots[existingExtras[e]] = true;
+          map[key] = ev;
+          order.push(key);
+        } else {
+          const target = map[key];
+          if (slot && !target._seenSlots[slot]) {
+            target.extraDates.push(slot);
+            target._seenSlots[slot] = true;
+          }
+          for (let e = 0; e < existingExtras.length; e++) {
+            if (!target._seenSlots[existingExtras[e]]) {
+              target.extraDates.push(existingExtras[e]);
+              target._seenSlots[existingExtras[e]] = true;
+            }
+          }
+          if (ev.matchesTheme) target.matchesTheme = true;
+          if (!target.url && ev.url) target.url = ev.url;
+          if ((ev.summary || "").length > (target.summary || "").length) target.summary = ev.summary;
+        }
+      }
+      return order.map(function (k) {
+        delete map[k]._seenSlots;
+        return map[k];
+      });
+    }
+
+
+
+    const JOB_FILTERS = [
+      { key: "all", label: "Alle" },
+      { key: "new", label: "Neu" },
+      { key: "werkstudent_praktikum", label: "Werkstudent / Praktikum / Geringfügig" },
+      { key: "teilzeit", label: "Teilzeit" },
+      { key: "vollzeit_junior", label: "Vollzeit Junior" },
+      { key: "vollzeit_erfahren", label: "Vollzeit Erfahren" },
+      { key: "assistenz", label: "Assistenz" }
+    ];
+
+    const CAT_LABELS = {
+      werkstudent_praktikum: "Werkstudent / Praktikum / Geringfügig",
+      teilzeit: "Teilzeit",
+      vollzeit_junior: "Vollzeit Junior",
+      vollzeit_erfahren: "Vollzeit Erfahren",
+      assistenz: "Büro- & Designassistenz"
+    };
+
+    let activeTab = "jobs";
+    let activeJobFilter = "all";
+    let jobQuery = "";
+    let activeEventFilter = "all";
+    let eventQuery = "";
+
+    const tabJobs = document.getElementById("tabJobs");
+    const tabEvents = document.getElementById("tabEvents");
+    const tabIndicator = document.getElementById("tabIndicator");
+    const swipeTrack = document.getElementById("swipeTrack");
+    const swipeViewport = document.getElementById("swipeViewport");
+
+    function stripYearFromWeekLabel(label) {
+      return String(label || "")
+        .replace(/\s*[·\-–/|,]?\s*\b\d{4}\b\s*/g, " ")
+        .replace(/\s*[·\-–/|,]+\s*$/, "")
+        .trim();
+    }
+
+    function updateCountsAndFooter() {
+      document.getElementById("countJobs").textContent = hasLoadedData ? "(" + ALL_JOBS.length + ")" : "";
+      document.getElementById("countEvents").textContent = hasLoadedData ? "(" + ALL_EVENTS.length + ")" : "";
+      const latestDate = JOBS_DATA.updatedAt || EVENTS_DATA.updatedAt || "";
+      const jobsWeek = stripYearFromWeekLabel(JOBS_DATA.weekLabel);
+      const eventsWeek = stripYearFromWeekLabel(EVENTS_DATA.weekLabel);
+      const footerParts = [];
+      if (latestDate) footerParts.push("Stand " + latestDate);
+      if (jobsWeek) footerParts.push("Jobs: " + jobsWeek);
+      if (eventsWeek) footerParts.push("Veranstaltungen: " + eventsWeek);
+      document.getElementById("footerMeta").textContent = footerParts.join(" · ");
+    }
+
+    function renderHeroSubmissions() {
+      const rawColor = (SUBMISSION_DATA.themeColor || "").trim();
+      if (/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(rawColor)) {
+        document.documentElement.style.setProperty("--hero-accent", rawColor);
+      }
+
+      const container = document.getElementById("heroLinks");
+      const descEl = document.getElementById("heroDescription");
+      const deTitle = (SUBMISSION_DATA.themeDe || "").trim();
+      const enTitle = (SUBMISSION_DATA.themeEn || "").trim();
+      const deUrl = (SUBMISSION_DATA.tallyUrlDe || "").trim();
+      const enUrl = (SUBMISSION_DATA.tallyUrlEn || "").trim();
+      const descText = (SUBMISSION_DATA.themeDescription || "").trim();
+
+      const items = [];
+      if (deTitle) {
+        items.push({ label: deTitle, url: deUrl });
+      }
+      if (enTitle) {
+        items.push({ label: enTitle, url: enUrl || deUrl });
+      }
+
+      if (items.length === 0) {
+        container.innerHTML = '<span class="hero-theme-link is-static">' + (hasLoadedData ? 'Aktuelles Thema' : '…') + '</span>';
+      } else {
+        container.innerHTML = items.map(function (item) {
+          if (isSafeUrl(item.url)) {
+            return (
+              '<a class="hero-theme-link" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' +
+                '<span>' + escapeHtml(item.label) + '</span>' +
+                '<span class="hero-arrow"><svg class="hero-arrow-svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></span>' +
+              '</a>'
+            );
+          }
+          return '<span class="hero-theme-link is-static">' + escapeHtml(item.label) + '</span>';
+        }).join("");
+      }
+
+      if (descText) {
+        descEl.textContent = descText;
+        descEl.classList.remove("hidden");
+      } else {
+        descEl.textContent = "";
+        descEl.classList.add("hidden");
+      }
+    }
+
+    let panelCollapseTimer = null;
+    const panelJobs = document.getElementById("panelJobs");
+    const panelEvents = document.getElementById("panelEvents");
+
+    function switchTab(tab, scrollToList) {
+      activeTab = tab;
+      const isEvents = tab === "events";
+      if (panelCollapseTimer) {
+        clearTimeout(panelCollapseTimer);
+        panelCollapseTimer = null;
+      }
+      panelJobs.classList.remove("is-collapsed");
+      panelEvents.classList.remove("is-collapsed");
+
+      tabJobs.classList.toggle("active", !isEvents);
+      tabEvents.classList.toggle("active", isEvents);
+      tabIndicator.classList.toggle("right", isEvents);
+      swipeTrack.classList.toggle("show-events", isEvents);
+
+      panelCollapseTimer = setTimeout(function () {
+        panelJobs.classList.toggle("is-collapsed", activeTab === "events");
+        panelEvents.classList.toggle("is-collapsed", activeTab !== "events");
+      }, 300);
+
+      const tabsBar = document.getElementById("tabsBar");
+      const tabsTop = tabsBar.offsetTop - 50;
+      if (scrollToList || window.scrollY > tabsTop) {
+        window.scrollTo({ top: tabsTop, behavior: "smooth" });
+      }
+    }
+
+    document.getElementById("brandHome").addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    tabJobs.addEventListener("click", function () { switchTab("jobs", true); });
+    tabEvents.addEventListener("click", function () { switchTab("events", true); });
+    document.getElementById("hintToEvents").addEventListener("click", function () { switchTab("events"); });
+    document.getElementById("hintToJobs").addEventListener("click", function () { switchTab("jobs"); });
+
+    // Touch-Swipe (horizontal zwischen Jobs <-> Termine)
+    let startX = 0, startY = 0, isHorizontal = null;
+    swipeViewport.addEventListener("touchstart", function (e) {
+      if (e.target.closest(".chip-strip")) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      isHorizontal = null;
+    }, { passive: true });
+
+    swipeViewport.addEventListener("touchmove", function (e) {
+      if (!startX) return;
+      const dx = e.touches[0].clientX - startX;
+      const dy = e.touches[0].clientY - startY;
+      if (isHorizontal === null && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+        isHorizontal = Math.abs(dx) > Math.abs(dy);
+      }
+    }, { passive: true });
+
+    swipeViewport.addEventListener("touchend", function (e) {
+      if (!startX || !isHorizontal) { startX = 0; return; }
+      const dx = e.changedTouches[0].clientX - startX;
+      if (dx < -55 && activeTab === "jobs") switchTab("events");
+      if (dx > 55 && activeTab === "events") switchTab("jobs");
+      startX = 0;
+      isHorizontal = null;
+    }, { passive: true });
+
+    document.addEventListener("keydown", function (e) {
+      if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+      if (e.key === "ArrowRight") switchTab("events");
+      if (e.key === "ArrowLeft") switchTab("jobs");
+    });
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function isSafeUrl(url) {
+      return typeof url === "string" && /^https?:\/\//i.test(url.trim());
+    }
+
+    function renderJobChips() {
+      const el = document.getElementById("jobChips");
+      el.innerHTML = JOB_FILTERS.map(function (f) {
+        return '<button type="button" class="chip ' + (activeJobFilter === f.key ? "active" : "") + '" data-key="' + f.key + '">' + escapeHtml(f.label) + '</button>';
+      }).join("");
+      el.querySelectorAll(".chip").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeJobFilter = btn.dataset.key;
+          renderJobChips();
+          renderJobs();
+        });
+      });
+    }
+
+    function renderJobs() {
+      const q = jobQuery.trim().toLowerCase();
+      const filtered = ALL_JOBS.filter(function (job) {
+        if (activeJobFilter === "new" && !job.isNew) return false;
+        if (activeJobFilter !== "all" && activeJobFilter !== "new" && job.category !== activeJobFilter) return false;
+        if (q) {
+          const hay = [job.title, job.company, job.summary, job.employmentType, job.source, job.location].join(" ").toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("jobResultCount").textContent =
+        filtered.length + (filtered.length === 1 ? " Stelle" : " Stellen");
+
+      const listEl = document.getElementById("jobList");
+      if (!hasLoadedData) {
+        listEl.innerHTML = '<div class="empty-state">Lade Stellen …</div>';
+        return;
+      }
+      if (ALL_JOBS.length === 0) {
+        listEl.innerHTML = '<div class="empty-state">Keine Job-Daten geladen.</div>';
+        return;
+      }
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="empty-state">Keine passenden Stellen für diesen Filter gefunden.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(function (job) {
+        const meta = [job.location, job.employmentType, job.salary, job.date, job.source].filter(Boolean).join(" · ");
+        const companyHtml = job.company && job.company.toLowerCase() !== "unbekannt"
+          ? '<div class="card-company">' + escapeHtml(job.company) + '</div>'
+          : "";
+        const linkHtml = isSafeUrl(job.url)
+          ? '<a class="card-link" href="' + escapeHtml(job.url.trim()) + '" target="_blank" rel="noopener noreferrer">Zur Ausschreibung <svg class="inline-arrow-svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5L10 6l-3.5 3.5"/></svg></a>'
+          : "";
+        return (
+          '<article class="card">' +
+            '<div class="card-kicker">' +
+              (job.isNew ? '<span class="badge-new">NEU</span>' : '') +
+              '<span>' + escapeHtml(CAT_LABELS[job.category] || "") + '</span>' +
+            '</div>' +
+            '<h2 class="card-title">' + escapeHtml(job.title) + '</h2>' +
+            companyHtml +
+            (meta ? '<div class="card-meta">' + escapeHtml(meta) + '</div>' : '') +
+            (job.summary ? '<p class="card-summary">' + escapeHtml(job.summary) + '</p>' : '') +
+            linkHtml +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    function buildEventFilters() {
+      const types = [];
+      let hasThemeMatch = false;
+      let hasOngoing = false;
+      for (let i = 0; i < ALL_EVENTS.length; i++) {
+        const t = (ALL_EVENTS[i].type || "").trim().toUpperCase();
+        if (t && types.indexOf(t) === -1) types.push(t);
+        if (ALL_EVENTS[i].matchesTheme) hasThemeMatch = true;
+        if (isOngoingEvent(ALL_EVENTS[i])) hasOngoing = true;
+      }
+      const list = [{ key: "all", label: "Alle" }];
+      for (let i = 0; i < types.length; i++) {
+        const label = types[i].charAt(0) + types[i].slice(1).toLowerCase();
+        list.push({ key: types[i], label: label });
+      }
+      if (hasOngoing) {
+        list.push({ key: "__ongoing__", label: "Laufend" });
+      }
+      if (hasThemeMatch || SUBMISSION_DATA.themeDe) {
+        list.push({ key: "__theme__", label: "Zum Thema" });
+      }
+      return list;
+    }
+
+    function renderEventChips() {
+      const filters = buildEventFilters();
+      const el = document.getElementById("eventChips");
+      el.innerHTML = filters.map(function (f) {
+        return '<button type="button" class="chip ' + (activeEventFilter === f.key ? "active" : "") + '" data-key="' + escapeHtml(f.key) + '">' + escapeHtml(f.label) + '</button>';
+      }).join("");
+      el.querySelectorAll(".chip").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeEventFilter = btn.dataset.key;
+          renderEventChips();
+          renderEvents();
+        });
+      });
+    }
+
+    function renderSingleEventCard(ev, themeBadgeLabel, cardIdx) {
+      const timeLoc = [ev.time, ev.location].filter(Boolean).join(" · ");
+      let evUrl = (ev.url || "").trim();
+      let evInfo = (ev.info || "").trim();
+      if (!evUrl && evInfo) {
+        const m = evInfo.match(/https?:\/\/\S+/i);
+        if (m) {
+          evUrl = m[0].replace(/[.,;)\]]+$/, "");
+          evInfo = evInfo.replace(m[0], "").replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").trim();
+        }
+      }
+      const evLinkHtml = isSafeUrl(evUrl)
+        ? '<a class="card-link" href="' + escapeHtml(evUrl) + '" target="_blank" rel="noopener noreferrer">Zur Veranstaltung <svg class="inline-arrow-svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5L10 6l-3.5 3.5"/></svg></a>'
+        : "";
+      const themeBadgeHtml = ev.matchesTheme
+        ? '<span class="badge-theme">' + escapeHtml(themeBadgeLabel) + '</span>'
+        : "";
+
+      const extras = Array.isArray(ev.extraDates) ? ev.extraDates : [];
+      let extraDatesHtml = "";
+      if (extras.length > 0) {
+        const listId = "extraDates_" + cardIdx;
+        const label = "+" + extras.length + (extras.length === 1 ? " weiterer Termin" : " weitere Termine");
+        extraDatesHtml =
+          '<div class="extra-dates-wrap">' +
+            '<button type="button" class="extra-dates-toggle" data-target="' + listId + '" data-label="' + escapeHtml(label) + '">' + escapeHtml(label) + '</button>' +
+            '<div id="' + listId + '" class="extra-dates-list">' +
+              extras.map(function (d) { return '<div>' + escapeHtml(d) + '</div>'; }).join("") +
+            '</div>' +
+          '</div>';
+      }
+
+      return (
+        '<article class="card' + (ev.matchesTheme ? ' is-theme-match' : '') + '">' +
+          '<div class="card-kicker">' +
+            themeBadgeHtml +
+            '<span class="badge-tag">' + escapeHtml(ev.type || "EVENT") + '</span>' +
+            (timeLoc ? '<span>' + escapeHtml(timeLoc) + '</span>' : '') +
+          '</div>' +
+          '<h2 class="card-title">' + escapeHtml(ev.title) + '</h2>' +
+          (ev.summary ? '<p class="card-summary">' + escapeHtml(ev.summary) + '</p>' : '') +
+          extraDatesHtml +
+          (evInfo ? '<div class="card-meta">' + escapeHtml(evInfo) + '</div>' : '') +
+          evLinkHtml +
+        '</article>'
+      );
+    }
+
+    function renderEvents() {
+      const q = eventQuery.trim().toLowerCase();
+      const filtered = ALL_EVENTS.filter(function (ev) {
+        const evType = (ev.type || "").trim().toUpperCase();
+        if (activeEventFilter === "__theme__" && !ev.matchesTheme) return false;
+        if (activeEventFilter === "__ongoing__" && !isOngoingEvent(ev)) return false;
+        if (activeEventFilter !== "all" && activeEventFilter !== "__theme__" && activeEventFilter !== "__ongoing__" && evType !== activeEventFilter) return false;
+        if (q) {
+          const hay = [ev.title, ev.location, ev.summary, ev.type, ev.info, ev.dateLabel].join(" ").toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("eventResultCount").textContent =
+        filtered.length + (filtered.length === 1 ? " Veranstaltung" : " Veranstaltungen");
+
+      const listEl = document.getElementById("eventList");
+      if (!hasLoadedData) {
+        listEl.innerHTML = '<div class="empty-state">Lade Veranstaltungen …</div>';
+        return;
+      }
+      if (ALL_EVENTS.length === 0) {
+        listEl.innerHTML = '<div class="empty-state">Keine Veranstaltungen geladen.</div>';
+        return;
+      }
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="empty-state">Keine passenden Veranstaltungen für diesen Filter gefunden.</div>';
+        return;
+      }
+
+      const themeBadgeLabel = (SUBMISSION_DATA.themeDe || "THEMA").trim();
+      let html = "";
+      let cardCounter = 0;
+
+      // Im "Alle"-Modus trennen wir Einzeltermine & Highlights (inkl. Eröffnungen/Finissagen) von "Laufend & Serien"
+      const splitOngoing = activeEventFilter === "all" && !q;
+      const singleEvents = splitOngoing ? filtered.filter(function (e) { return !isOngoingEvent(e); }) : filtered;
+      const ongoingEvents = splitOngoing ? filtered.filter(function (e) { return isOngoingEvent(e); }) : [];
+
+      if (activeEventFilter === "__ongoing__") {
+        const sortedOngoing = filtered.slice().sort(function (a, b) {
+          return (b.matchesTheme ? 1 : 0) - (a.matchesTheme ? 1 : 0);
+        });
+        for (let i = 0; i < sortedOngoing.length; i++) {
+          html += renderSingleEventCard(sortedOngoing[i], themeBadgeLabel, cardCounter++);
+        }
+      } else {
+        // Einzeltermine & Highlights nach Tag gruppieren, Themen-Übereinstimmungen je Tag ganz nach oben
+        const dayOrder = [];
+        const byDay = {};
+        for (let i = 0; i < singleEvents.length; i++) {
+          const ev = singleEvents[i];
+          const dayKey = (ev.dateLabel || "").trim() || "__nodate__";
+          if (!byDay[dayKey]) {
+            byDay[dayKey] = [];
+            dayOrder.push(dayKey);
+          }
+          byDay[dayKey].push(ev);
+        }
+
+        for (let d = 0; d < dayOrder.length; d++) {
+          const dayKey = dayOrder[d];
+          const dayEvents = byDay[dayKey].slice().sort(function (a, b) {
+            return (b.matchesTheme ? 1 : 0) - (a.matchesTheme ? 1 : 0);
+          });
+
+          html += '<div class="day-group">';
+          if (dayKey !== "__nodate__") {
+            html += '<div class="day-heading">' + escapeHtml(dayKey) + '</div>';
+          }
+
+          for (let i = 0; i < dayEvents.length; i++) {
+            html += renderSingleEventCard(dayEvents[i], themeBadgeLabel, cardCounter++);
+          }
+          html += '</div>';
+        }
+
+        if (ongoingEvents.length > 0) {
+          const sortedOngoing = ongoingEvents.slice().sort(function (a, b) {
+            return (b.matchesTheme ? 1 : 0) - (a.matchesTheme ? 1 : 0);
+          });
+          html += '<div class="day-group">';
+          html += '<div class="section-divider">Laufend &amp; Serien (' + sortedOngoing.length + ')</div>';
+          for (let i = 0; i < sortedOngoing.length; i++) {
+            html += renderSingleEventCard(sortedOngoing[i], themeBadgeLabel, cardCounter++);
+          }
+          html += '</div>';
+        }
+      }
+
+      listEl.innerHTML = html;
+
+      // Aufklapp-Handler für "+X weitere Termine"
+      listEl.querySelectorAll(".extra-dates-toggle").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = document.getElementById(btn.dataset.target);
+          if (!target) return;
+          const isOpen = target.classList.toggle("open");
+          btn.textContent = isOpen ? "Weniger anzeigen" : btn.dataset.label;
+        });
+      });
+    }
+
+    document.getElementById("jobSearch").addEventListener("input", function (e) {
+      jobQuery = e.target.value;
+      renderJobs();
+    });
+
+    document.getElementById("eventSearch").addEventListener("input", function (e) {
+      eventQuery = e.target.value;
+      renderEvents();
+    });
+
+    function applyData(payload) {
+      if (!payload || typeof payload !== "object") return;
+      let sig = "";
+      try { sig = JSON.stringify(payload); } catch (e) {}
+      if (hasLoadedData && sig && sig === lastPayloadSignature) return;
+
+      JOBS_DATA = payload.jobsData || { jobs: [] };
+      EVENTS_DATA = payload.eventsData || { events: [] };
+      SUBMISSION_DATA = payload.submissionData || {};
+      ALL_JOBS = Array.isArray(JOBS_DATA.jobs) ? JOBS_DATA.jobs : [];
+      ALL_EVENTS = clientMergeEvents(Array.isArray(EVENTS_DATA.events) ? EVENTS_DATA.events : []);
+      hasLoadedData = true;
+      lastPayloadSignature = sig;
+
+      updateCountsAndFooter();
+      renderHeroSubmissions();
+      renderJobChips();
+      renderJobs();
+      renderEventChips();
+      renderEvents();
+    }
+
+    function boot() {
+      // 1. Sofort aus localStorage rendern (0 ms bei wiederkehrenden Besuchen)
+      try {
+        const cachedRaw = localStorage.getItem(CACHE_STORAGE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (cached && (cached.jobsData || cached.eventsData || cached.submissionData)) {
+            applyData(cached);
+          }
+        }
+      } catch (e) {}
+
+      if (!hasLoadedData) {
+        updateCountsAndFooter();
+        renderHeroSubmissions();
+        renderJobChips();
+        renderJobs();
+        renderEventChips();
+        renderEvents();
+
+        // 2. Schneller statischer CDN-Snapshot (data.json, < 150 ms beim Erstbesuch / Instagram iOS)
+        fetch(SNAPSHOT_URL, { cache: "no-cache" })
+          .then(function (res) {
+            if (!res.ok) throw new Error("Snapshot HTTP " + res.status);
+            return res.json();
+          })
+          .then(function (snapshot) {
+            if (!hasLiveData && snapshot && (snapshot.jobsData || snapshot.eventsData || snapshot.submissionData)) {
+              applyData(snapshot);
+            }
+          })
+          .catch(function () {});
+      }
+
+      // 3. Live-Abgleich direkt aus Google Apps Script im Hintergrund (immer aktuell)
+      fetch(API_URL, { mode: "cors", credentials: "omit", redirect: "follow" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("Live API HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (fresh) {
+          if (fresh && (fresh.jobsData || fresh.eventsData || fresh.submissionData)) {
+            hasLiveData = true;
+            try { localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(fresh)); } catch (e) {}
+            applyData(fresh);
+          }
+        })
+        .catch(function () {
+          if (!hasLoadedData) {
+            hasLoadedData = true;
+            updateCountsAndFooter();
+            renderHeroSubmissions();
+            renderJobs();
+            renderEvents();
+          }
+        });
+    }
+
+    boot();
+  </script>
+</body>
+</html>
