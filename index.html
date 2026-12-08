@@ -218,8 +218,8 @@
       flex-direction: column;
       justify-content: center;
       padding: 36px 20px 44px;
-      background: #ffffff;
-      color: var(--hero-accent);
+      background: var(--hero-accent);
+      color: #ffffff;
       font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
       transition: background-color 0.22s ease, color 0.22s ease;
     }
@@ -228,8 +228,8 @@
       font-size: 13px;
       font-weight: 400;
       letter-spacing: 0.04em;
-      color: var(--hero-accent);
-      opacity: 0.82;
+      color: #ffffff;
+      opacity: 0.85;
       margin-bottom: 18px;
     }
 
@@ -246,9 +246,9 @@
       font-weight: 700;
       line-height: 1.12;
       letter-spacing: -0.025em;
-      color: var(--hero-accent);
+      color: #ffffff;
       text-decoration: none;
-      border-bottom: 2px solid var(--hero-accent);
+      border-bottom: 2px solid #ffffff;
       padding-bottom: 3px;
       display: inline-flex;
       align-items: baseline;
@@ -257,18 +257,18 @@
     }
 
     .hero-theme-link:hover {
-      background: var(--hero-accent);
-      color: #ffffff;
+      background: #ffffff;
+      color: var(--hero-accent);
     }
 
     .hero-theme-link.is-static {
       cursor: default;
-      border-bottom-color: var(--hero-accent);
+      border-bottom-color: rgba(255, 255, 255, 0.4);
       opacity: 0.7;
     }
     .hero-theme-link.is-static:hover {
       background: transparent;
-      color: var(--hero-accent);
+      color: #ffffff;
     }
 
     .hero-arrow {
@@ -297,48 +297,13 @@
       font-weight: 400;
       line-height: 1.55;
       letter-spacing: 0.01em;
-      color: var(--hero-accent);
+      color: #ffffff;
       max-width: 54ch;
       white-space: pre-line;
     }
 
     .hero-description.hidden {
       display: none;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      .submissions-hero {
-        background: var(--hero-accent);
-        color: #ffffff;
-      }
-
-      .hero-kicker {
-        color: #ffffff;
-        opacity: 0.85;
-      }
-
-      .hero-theme-link {
-        color: #ffffff;
-        border-bottom-color: #ffffff;
-      }
-
-      .hero-theme-link:hover {
-        background: #ffffff;
-        color: var(--hero-accent);
-      }
-
-      .hero-theme-link.is-static {
-        border-bottom-color: rgba(255, 255, 255, 0.4);
-      }
-
-      .hero-theme-link.is-static:hover {
-        background: transparent;
-        color: #ffffff;
-      }
-
-      .hero-description {
-        color: #ffffff;
-      }
     }
 
     .hero-about {
@@ -519,6 +484,22 @@
       background: #111111;
       border-color: #111111;
       color: #ffffff;
+    }
+    .chip.chip-theme {
+      background: var(--hero-accent);
+      border-color: var(--hero-accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .chip.chip-theme:hover {
+      border-color: #111111;
+      color: #ffffff;
+    }
+    .chip.chip-theme.active {
+      background: var(--hero-accent);
+      border-color: #111111;
+      color: #ffffff;
+      box-shadow: inset 0 0 0 1px #111111;
     }
 
     .result-bar {
@@ -1621,7 +1602,8 @@
       const filters = buildEventFilters();
       const el = document.getElementById("eventChips");
       el.innerHTML = filters.map(function (f) {
-        return '<button type="button" class="chip ' + (activeEventFilter === f.key ? "active" : "") + '" data-key="' + escapeHtml(f.key) + '">' + escapeHtml(f.label) + '</button>';
+        const cls = "chip" + (f.key === "__theme__" ? " chip-theme" : "") + (activeEventFilter === f.key ? " active" : "");
+        return '<button type="button" class="' + cls + '" data-key="' + escapeHtml(f.key) + '">' + escapeHtml(f.label) + '</button>';
       }).join("");
       el.querySelectorAll(".chip").forEach(function (btn) {
         btn.addEventListener("click", function () {
