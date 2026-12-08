@@ -18,7 +18,19 @@ jobs:
       - name: Fetch live JSON from Google Apps Script
         run: |
           curl -fsSL "https://script.google.com/macros/s/AKfycbxQ81wBj9RVpn6dsY7jtC-xHAJIhi-xk9-vTipgYYU_hsBM5Yl4X-FCCQDHfwX4ltO1/exec?format=json" -o data.new.json
-          python3 -c 'import json; d = json.load(open("data.new.json", encoding="utf-8")); assert "jobsData" in d and "eventsData" in d and "submissionData" in d; json.dump(d, open("data.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)'
+          python3 -c '
+import json
+d = json.load(open("data.new.json", encoding="utf-8"))
+assert "jobsData" in d and "eventsData" in d and "submissionData" in d
+jobs = d["jobsData"].get("jobs", [])
+d["jobsData"]["jobs"] = [
+    j for j in jobs
+    if "karriere.at" not in ((j.get("source", "") + " " + j.get("url", "")).lower())
+    and "willhaben.at" not in ((j.get("source", "") + " " + j.get("url", "")).lower())
+]
+d["jobsData"]["totalCount"] = len(d["jobsData"]["jobs"])
+json.dump(d, open("data.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+'
           rm -f data.new.json
 
       - name: Update sitemap lastmod and commit if changed

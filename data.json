@@ -4,7 +4,7 @@
     "updatedAtIso": "2026-12-06T19:19:41.372Z",
     "weekLabel": "KW 49 · 2026",
     "newCount": 1,
-    "totalCount": 40,
+    "totalCount": 29,
     "sourcesOk": 9,
     "sourcesTotal": 9,
     "jobs": [
@@ -32,19 +32,6 @@
         "summary": "Unterstützung im studentischen Bereich bei Entwurfs- und Planungsaufgaben.",
         "url": "https://www.architektur-aktuell.at/jobs/studentische-mitarbeiterin",
         "source": "Architektur Aktuell Jobbörse",
-        "isNew": false
-      },
-      {
-        "title": "Praktikant:in Raummanagement und Office Guidelines",
-        "company": "ÖBB-Konzern",
-        "location": "Wien",
-        "employmentType": "Praktikum",
-        "category": "werkstudent_praktikum",
-        "salary": "ab 1.929,81 € monatlich",
-        "date": "22.11.2026",
-        "summary": "Unterstützung bei internen Prozessen, Entwicklung von Raum-, Flächen- und Arbeitsplatzkonzepten sowie Belegungs- und Möblierungsplanungen. Studium im Bereich Architektur oder Raummanagement erforderlich.",
-        "url": "https://www.karriere.at/jobs/7905806",
-        "source": "Karriere.at – Praktikum Architektur (Wien)",
         "isNew": false
       },
       {
@@ -334,110 +321,6 @@
         "isNew": false
       },
       {
-        "title": "Projektleiter:in Architektur / Hochbau (m/w/d)",
-        "company": "STRABAG SE",
-        "location": "Wien",
-        "employmentType": "Vollzeit",
-        "category": "vollzeit_erfahren",
-        "salary": "ab 60.000 € jährlich",
-        "date": "Gestern",
-        "summary": "Eigenverantwortliche Leitung von Hochbauprojekten. Kenntnisse in Autodesk Revit und BIM-basierter Planung sind erforderlich.",
-        "url": "https://www.karriere.at/jobs/7916192",
-        "source": "Karriere.at – Hochbau & Architektur (Wien)",
-        "isNew": false
-      },
-      {
-        "title": "Bautechniker Hochbau (m/w) – Entwicklung zum Projektleiter",
-        "company": "DOMIZIL Architektur GmbH",
-        "location": "Wien 14. Bezirk (Penzing)",
-        "employmentType": "Vollzeit",
-        "category": "vollzeit_erfahren",
-        "salary": "ab 47.600 € jährlich",
-        "date": "28.11.2026",
-        "summary": "Erstellung von Ausschreibungsunterlagen, Massenermittlung und Angebotsprüfung im Hochbau. Berufserfahrung im Hochbau sowie Kenntnisse der ÖNORMEN erforderlich.",
-        "url": "https://www.karriere.at/jobs/10036747",
-        "source": "Karriere.at – Hochbau & Architektur (Wien)",
-        "isNew": false
-      },
-      {
-        "title": "Bauleiter Hochbau GU (m/w/d)",
-        "company": "Michael Page International Austria GmbH",
-        "location": "Wien",
-        "employmentType": "Vollzeit",
-        "category": "vollzeit_erfahren",
-        "salary": "85.000 € – 100.000 € jährlich",
-        "date": "25.11.2026",
-        "summary": "Planung, Steuerung und Überwachung von Hochbauprojekten als Generalunternehmer. Mehrjährige Erfahrung in der Abwicklung von Hochbauprojekten erforderlich.",
-        "url": "https://www.karriere.at/jobs/7914941",
-        "source": "Karriere.at – Hochbau & Architektur (Wien)",
-        "isNew": false
-      },
-      {
-        "title": "Architekt:in / BIM-Modellierer:in (m/w/d)",
-        "company": "STRABAG SE",
-        "location": "Wien",
-        "employmentType": "Vollzeit",
-        "category": "vollzeit_erfahren",
-        "salary": "ab 55.000 € jährlich",
-        "date": "Gestern",
-        "summary": "Modellbasierte Ausarbeitung von Planungen in Autodesk Revit. Sehr gute Kenntnisse in Autodesk Revit sind erforderlich.",
-        "url": "https://www.karriere.at/jobs/7916189",
-        "source": "Karriere.at – Hochbau & Architektur (Wien)",
-        "isNew": false
-      },
-      {
-        "title": "(Senior) Projektleiter (w/m/d) Hochbau",
-        "company": "Drees & Sommer Projektmanagement und bautechnische Beratung GmbH",
-        "location": "Wien",
-        "employmentType": "Vollzeit",
-        "category": "vollzeit_erfahren",
-        "salary": "ab 66.000 € jährlich",
-        "date": "",
-        "summary": "Ganzheitliches Steuern komplexer Hochbauprojekte, Projektteams leiten, Kosten-, Termin-, Qualitäts- und Risikomanagement sicherstellen.",
-        "url": "https://www.karriere.at/jobs/7914563",
-        "source": "Karriere.at – Hochbau & Architektur (Wien)",
-        "isNew": false
-      },
-      {
-        "title": "Projektleiter*in Generalplanung",
-        "company": "MAYER Personalmanagement GmbH",
-        "location": "Wien 2. Bezirk (Leopoldstadt)",
-        "employmentType": "Vollzeit",
-        "category": "vollzeit_erfahren",
-        "salary": "",
-        "date": "",
-        "summary": "Gesamtverantwortung für Generalplanungsprojekte, Steuerung von Fachplanern und Bauherrschaft. Sicherer Umgang mit ÖNORMEN, OIB-Richtlinien und Bauordnung.",
-        "url": "https://www.karriere.at/jobs/10040898",
-        "source": "Karriere.at – Architekturbüro (Wien)",
-        "isNew": false
-      },
-      {
-        "title": "Architekt:in (m/w/d)",
-        "company": "Gassner + Brenner GmbH",
-        "location": "Wien",
-        "employmentType": "Vollzeit",
-        "category": "vollzeit_erfahren",
-        "salary": "ab 3.600 € monatlich",
-        "date": "28.11.2026",
-        "summary": "Erstellung von Entwurfs-, Einreich- und Ausführungsplänen für Wohnprojekte. Mindestens 5 Jahre Berufserfahrung in AutoCAD und Archicad.",
-        "url": "https://www.karriere.at/jobs/10039615",
-        "source": "Karriere.at – Archicad (Wien)",
-        "isNew": false
-      },
-      {
-        "title": "Projektleitung Due Diligence Rechenzentren - Fachrichtung: Architektur, Innenarchitektur, Sicherheitsmanagement",
-        "company": "aristid Personalberatung GmbH & Co KG",
-        "location": "WIen",
-        "employmentType": "Vollzeit",
-        "category": "vollzeit_erfahren",
-        "salary": "ab 70.000 € jährlich",
-        "date": "",
-        "summary": "Prüfung von Machbarkeit, Grundlagenermittlung und Behördenmanagement. Mindestens 5 Jahre Berufserfahrung in Architektur/Innenarchitektur/Sicherheitsmanagement erforderlich.",
-        "url": "https://www.karriere.at/jobs/7900090",
-        "source": "Karriere.at – Innenarchitektur (Wien)",
-        "isNew": false
-      },
-      {
         "title": "Front Office Management (w/m/d)",
         "company": "Schütz ZT GmbH",
         "location": "Wien",
@@ -500,32 +383,6 @@
         "summary": "Administrative Unterstützung des Teams im Ziviltechnikerbüro in Teilzeit.",
         "url": "https://www.architektur-aktuell.at/jobs/bueroassistenz-m-w-d",
         "source": "Architektur Aktuell Jobbörse",
-        "isNew": false
-      },
-      {
-        "title": "Office-Mitarbeiter:in (m/w/d)",
-        "company": "Schimetta Consult Ziviltechniker GesmbH",
-        "location": "Wien",
-        "employmentType": "Teilzeit",
-        "category": "assistenz",
-        "salary": "",
-        "date": "",
-        "summary": "Klassisches Office-Management, Mitwirkung bei Rechnungslegung und Unterstützung im Angebotswesen für ein Architekten- und Planungsbüro.",
-        "url": "https://www.karriere.at/jobs/10038190",
-        "source": "Karriere.at – Architekturbüro (Wien)",
-        "isNew": false
-      },
-      {
-        "title": "Office & Administration Manager (m/w/d)",
-        "company": "Studio Salvi Weber ZT GmbH",
-        "location": "Wien",
-        "employmentType": "Teilzeit",
-        "category": "assistenz",
-        "salary": "ab 2.025 € monatlich",
-        "date": "",
-        "summary": "Organisation des Bürobetriebs, Koordination der Infrastruktur und Abwicklung von Beschaffungen in einem Architekturbüro (30 Wochenstunden).",
-        "url": "https://www.karriere.at/jobs/10036849",
-        "source": "Karriere.at – Architekturbüro (Wien)",
         "isNew": false
       }
     ]

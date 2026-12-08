@@ -766,6 +766,152 @@
       color: #666666;
     }
 
+    .external-portals {
+      margin-top: 14px;
+      padding: 14px 0 18px;
+      border-top: 1px solid #e5e5e5;
+      font-size: 12px;
+      color: #666666;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      line-height: 1.5;
+    }
+
+    .external-portals a {
+      color: #111111;
+      text-decoration: none;
+      border-bottom: 1px solid #111111;
+      padding-bottom: 1px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .external-portals a:hover {
+      background: #111111;
+      color: #ffffff;
+    }
+
+    .footer-legal-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px 8px;
+      font-size: 11px;
+      color: #888888;
+      line-height: 1.45;
+    }
+
+    .footer-legal-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #888888;
+      padding: 0 0 1px;
+      font: inherit;
+      color: #555555;
+      cursor: pointer;
+    }
+
+    .footer-legal-btn:hover {
+      color: #111111;
+      border-bottom-color: #111111;
+    }
+
+    .legal-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(17, 17, 17, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .legal-modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .legal-modal {
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid #111111;
+      width: 100%;
+      max-width: 580px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 22px 24px 24px;
+      font-size: 13px;
+      line-height: 1.58;
+    }
+
+    .legal-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #111111;
+    }
+
+    .legal-modal-head h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .legal-close {
+      appearance: none;
+      background: transparent;
+      border: 1px solid #111111;
+      color: #111111;
+      width: 28px;
+      height: 28px;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .legal-close:hover {
+      background: #111111;
+      color: #ffffff;
+    }
+
+    .legal-modal h3 {
+      margin: 16px 0 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #111111;
+    }
+
+    .legal-modal h3:first-of-type {
+      margin-top: 0;
+    }
+
+    .legal-modal p {
+      margin: 0 0 10px;
+      color: #333333;
+    }
+
+    .legal-modal a {
+      color: #111111;
+      text-decoration: none;
+      border-bottom: 1px solid #111111;
+    }
+
     /* Desktop-Layout (ab 900px): vollflächiger Hero, 1080px-Raster & 2-Spalten-Karten */
     @media (min-width: 900px) {
       .app-shell {
@@ -950,6 +1096,14 @@
             </div>
 
             <div id="jobList" class="item-list"></div>
+
+            <div class="external-portals" aria-label="Weitere Architektur-Stellenportale">
+              <span>Weitere Stellenportale:</span>
+              <a href="https://www.karriere.at/jobs/architektur/wien" target="_blank" rel="noopener noreferrer">karriere.at <svg class="inline-arrow-svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
+              <a href="https://www.willhaben.at/jobs/suche?keyword=Architekturb%C3%BCro&amp;location=Wien" target="_blank" rel="noopener noreferrer">willhaben.at <svg class="inline-arrow-svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
+              <a href="https://ost.zt.at/aktuell/jobboerse/zt-jobs" target="_blank" rel="noopener noreferrer">ost.zt.at <svg class="inline-arrow-svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
+              <a href="https://www.architektur-aktuell.at/jobs" target="_blank" rel="noopener noreferrer">architektur-aktuell.at <svg class="inline-arrow-svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
+            </div>
           </div>
         </section>
 
@@ -989,13 +1143,56 @@
       />
       </a>
       <div class="footer-credit">unabhängige studentische Initiative<br />Studierende in Architektur &amp; Raumplanung an der TU Wien</div>
+      <div class="footer-legal-row">
+        <span>Nicht-kommerzielle Linksammlung · Angaben ohne Gewähr</span>
+        <span>·</span>
+        <button id="openLegalBtn" class="footer-legal-btn" type="button">Impressum &amp; Datenschutz</button>
+      </div>
     </footer>
+  </div>
+
+  <div id="legalModal" class="legal-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle" hidden>
+    <div class="legal-modal">
+      <div class="legal-modal-head">
+        <h2 id="legalModalTitle">Impressum &amp; Datenschutz</h2>
+        <button id="closeLegalBtn" class="legal-close" type="button" aria-label="Schließen">&times;</button>
+      </div>
+
+      <h3>Offenlegung &amp; Kontakt (§ 25 MedienG)</h3>
+      <p>
+        <strong>flamingo</strong> – unabhängige studentische Initiative (Studierende in Architektur &amp; Raumplanung an der TU Wien)<br />
+        Wien, Österreich<br />
+        E-Mail: <a href="mailto:flamingo.vienna@gmail.com">flamingo.vienna@gmail.com</a><br />
+        Instagram: <a href="https://www.instagram.com/flamingo.architektur/" target="_blank" rel="noopener noreferrer">@flamingo.architektur</a>
+      </p>
+      <p>
+        <strong>Grundlegende Richtung:</strong> Unabhängige, nicht-kommerzielle studentische Plattform für die Sichtbarkeit studentischer Konzepte und Entwürfe sowie kuratierte Linksammlung zu Architektur-Veranstaltungen und Stellenangeboten in Wien.
+      </p>
+
+      <h3>Haftungsausschluss &amp; Entfernung von Einträgen</h3>
+      <p>
+        Diese Website versteht sich als nicht-kommerzielle Linksammlung. Alle Angaben zu Veranstaltungen und Stellenangeboten erfolgen ohne Gewähr; verbindlich sind ausschließlich die verlinkten Originalseiten der jeweiligen Veranstalter und Büros. Für Inhalte externer Websites übernehmen wir keine Haftung.
+      </p>
+      <p>
+        Sollte ein Büro, Veranstalter oder Rechteinhaber die Änderung oder Entfernung eines Eintrags wünschen, genügt eine kurze E-Mail an <a href="mailto:flamingo.vienna@gmail.com">flamingo.vienna@gmail.com</a> – wir setzen dies umgehend um.
+      </p>
+
+      <h3>Datenschutz (DSGVO)</h3>
+      <p>
+        Diese Website setzt <strong>keine Cookies</strong>, kein Tracking und keine Analyse- oder Werbedienste (kein Google Analytics) ein.
+      </p>
+      <p>
+        <strong>Hosting:</strong> Die statischen Dateien werden über <strong>GitHub Pages</strong> (GitHub, Inc.) bereitgestellt; dabei werden technisch notwendige Verbindungsdaten (insbesondere IP-Adresse) in Server-Logs verarbeitet.<br />
+        <strong>Live-Datenabruf:</strong> Zur Aktualisierung der öffentlichen Veranstaltungs- und Job-Übersicht ruft dein Browser im Hintergrund einen öffentlichen JSON-Datenendpunkt über <strong>Google Apps Script</strong> ab und speichert diesen Zwischenstand lokal im Browser (<code>localStorage</code>) zur schnelleren Darstellung.<br />
+        <strong>Externe Links &amp; Einsendungen:</strong> Weiterleitungen zu Veranstaltern, Stellenportalen, Instagram sowie Einreichungsformularen (<code>tally.so</code>) führen auf externe Dienste mit eigenen Datenschutzbestimmungen.
+      </p>
+    </div>
   </div>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxQ81wBj9RVpn6dsY7jtC-xHAJIhi-xk9-vTipgYYU_hsBM5Yl4X-FCCQDHfwX4ltO1/exec?format=json";
     const SNAPSHOT_URL = "./data.json";
-    const CACHE_STORAGE_KEY = "FLAMINGO_PORTAL_DATA_V1";
+    const CACHE_STORAGE_KEY = "FLAMINGO_PORTAL_DATA_V2";
 
     let JOBS_DATA = { jobs: [] };
     let EVENTS_DATA = { events: [] };
@@ -1005,6 +1202,25 @@
     let hasLoadedData = false;
     let hasLiveData = false;
     let lastPayloadSignature = "";
+
+    function isAllowedJob(job) {
+      if (!job) return false;
+      const src = ((job.source || "") + " " + (job.url || "")).toLowerCase();
+      if (src.indexOf("karriere.at") !== -1 || src.indexOf("willhaben.at") !== -1) return false;
+      return true;
+    }
+
+    function getHostname(url) {
+      try {
+        return new URL(String(url || "").trim()).hostname.replace(/^www\./i, "");
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function cleanSummaryText(str) {
+      return String(str || "").trim().replace(/^\[+/, "").replace(/\]+$/, "").trim();
+    }
 
     function isHighlightEvent(ev) {
       const hay = ((ev.type || "") + " " + (ev.title || "")).toLowerCase();
@@ -1309,8 +1525,10 @@
         const companyHtml = job.company && job.company.toLowerCase() !== "unbekannt"
           ? '<div class="card-company">' + escapeHtml(job.company) + '</div>'
           : "";
+        const jobHost = getHostname(job.url);
+        const jobLinkLabel = jobHost ? "Auf " + jobHost + " ansehen" : "Zur Ausschreibung";
         const linkHtml = isSafeUrl(job.url)
-          ? '<a class="card-link" href="' + escapeHtml(job.url.trim()) + '" target="_blank" rel="noopener noreferrer">Zur Ausschreibung <svg class="inline-arrow-svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5L10 6l-3.5 3.5"/></svg></a>'
+          ? '<a class="card-link" href="' + escapeHtml(job.url.trim()) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(jobLinkLabel) + ' <svg class="inline-arrow-svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5L10 6l-3.5 3.5"/></svg></a>'
           : "";
         return (
           '<article class="card">' +
@@ -1378,8 +1596,10 @@
           evInfo = evInfo.replace(m[0], "").replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").trim();
         }
       }
+      const evHost = getHostname(evUrl);
+      const evLinkLabel = evHost ? "Auf " + evHost + " ansehen" : "Zum Veranstalter";
       const evLinkHtml = isSafeUrl(evUrl)
-        ? '<a class="card-link" href="' + escapeHtml(evUrl) + '" target="_blank" rel="noopener noreferrer">Zur Veranstaltung <svg class="inline-arrow-svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5L10 6l-3.5 3.5"/></svg></a>'
+        ? '<a class="card-link" href="' + escapeHtml(evUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(evLinkLabel) + ' <svg class="inline-arrow-svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5L10 6l-3.5 3.5"/></svg></a>'
         : "";
       const themeBadgeHtml = ev.matchesTheme
         ? '<span class="badge-theme">' + escapeHtml(themeBadgeLabel) + '</span>'
@@ -1399,6 +1619,7 @@
           '</div>';
       }
 
+      const cleanEvSummary = cleanSummaryText(ev.summary);
       return (
         '<article class="card' + (ev.matchesTheme ? ' is-theme-match' : '') + '">' +
           '<div class="card-kicker">' +
@@ -1407,7 +1628,7 @@
             (timeLoc ? '<span>' + escapeHtml(timeLoc) + '</span>' : '') +
           '</div>' +
           '<h2 class="card-title">' + escapeHtml(ev.title) + '</h2>' +
-          (ev.summary ? '<p class="card-summary">' + escapeHtml(ev.summary) + '</p>' : '') +
+          (cleanEvSummary ? '<p class="card-summary">' + escapeHtml(cleanEvSummary) + '</p>' : '') +
           extraDatesHtml +
           (evInfo ? '<div class="card-meta">' + escapeHtml(evInfo) + '</div>' : '') +
           evLinkHtml +
@@ -1538,7 +1759,7 @@
       JOBS_DATA = payload.jobsData || { jobs: [] };
       EVENTS_DATA = payload.eventsData || { events: [] };
       SUBMISSION_DATA = payload.submissionData || {};
-      ALL_JOBS = Array.isArray(JOBS_DATA.jobs) ? JOBS_DATA.jobs : [];
+      ALL_JOBS = (Array.isArray(JOBS_DATA.jobs) ? JOBS_DATA.jobs : []).filter(isAllowedJob);
       ALL_EVENTS = clientMergeEvents(Array.isArray(EVENTS_DATA.events) ? EVENTS_DATA.events : []);
       hasLoadedData = true;
       lastPayloadSignature = sig;
@@ -1608,6 +1829,33 @@
           }
         });
     }
+
+    const legalModal = document.getElementById("legalModal");
+    const openLegalBtn = document.getElementById("openLegalBtn");
+    const closeLegalBtn = document.getElementById("closeLegalBtn");
+
+    function closeLegalModal() {
+      if (legalModal) legalModal.hidden = true;
+    }
+
+    if (openLegalBtn && legalModal) {
+      openLegalBtn.addEventListener("click", function () {
+        legalModal.hidden = false;
+      });
+    }
+    if (closeLegalBtn) {
+      closeLegalBtn.addEventListener("click", closeLegalModal);
+    }
+    if (legalModal) {
+      legalModal.addEventListener("click", function (e) {
+        if (e.target === legalModal) closeLegalModal();
+      });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && legalModal && !legalModal.hidden) {
+        closeLegalModal();
+      }
+    });
 
     boot();
   </script>
