@@ -21,12 +21,14 @@ jobs:
           python3 -c 'import json; d = json.load(open("data.new.json", encoding="utf-8")); assert "jobsData" in d and "eventsData" in d and "submissionData" in d; json.dump(d, open("data.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)'
           rm -f data.new.json
 
-      - name: Commit updated data.json if changed
+      - name: Update sitemap lastmod and commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -n "$(git status --porcelain data.json)" ]; then
-            git add data.json
+            TODAY=$(date -u +%Y-%m-%d)
+            python3 -c "import re; s=open('sitemap.xml',encoding='utf-8').read(); s=re.sub(r'<lastmod>[^<]+</lastmod>','<lastmod>$TODAY</lastmod>',s); open('sitemap.xml','w',encoding='utf-8').write(s)"
+            git add data.json sitemap.xml
             git commit -m "chore: update portal data snapshot"
             git push
           else
