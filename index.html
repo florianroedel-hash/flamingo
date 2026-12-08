@@ -221,6 +221,7 @@
       background: #ffffff;
       color: var(--hero-accent);
       font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      transition: background-color 0.22s ease, color 0.22s ease;
     }
 
     .hero-kicker {
@@ -338,6 +339,37 @@
       .hero-description {
         color: #ffffff;
       }
+    }
+
+    .hero-about {
+      display: none;
+      margin: 0 auto;
+      max-width: 58ch;
+      text-align: center;
+      color: #111111;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .hero-about p {
+      margin: 0 0 14px;
+    }
+
+    .hero-about p:last-child {
+      margin-bottom: 0;
+    }
+
+    .submissions-hero.is-about {
+      background: #ffffff;
+      color: #111111;
+    }
+
+    .submissions-hero.is-about .hero-default {
+      display: none;
+    }
+
+    .submissions-hero.is-about .hero-about {
+      display: block;
     }
 
     /* Tab-Leiste (Jobs <-> Termine) — startet im unteren Drittel, klebt beim Scrollen unter dem Header */
@@ -764,6 +796,11 @@
         margin-top: 26px;
       }
 
+      .hero-about {
+        font-size: 15px;
+        max-width: 62ch;
+      }
+
       .panel {
         padding: 22px 24px 24px;
       }
@@ -867,11 +904,18 @@
       </div>
     </header>
 
-    <section class="submissions-hero" aria-label="Einsendungen und Submissions">
+    <section id="submissionsHero" class="submissions-hero" aria-label="Einsendungen und Submissions">
       <h1 class="sr-only">flamingo portal — Architekturstudenten Projekte TU Wien, Open Calls, Architektur-Jobs &amp; Veranstaltungen in Wien</h1>
-      <div class="hero-kicker">einsendungen // submissions</div>
-      <div id="heroLinks" class="hero-links"></div>
-      <p id="heroDescription" class="hero-description hidden"></p>
+      <div class="hero-default">
+        <div class="hero-kicker">einsendungen // submissions</div>
+        <div id="heroLinks" class="hero-links"></div>
+        <p id="heroDescription" class="hero-description hidden"></p>
+      </div>
+      <div id="heroAbout" class="hero-about" aria-hidden="true">
+        <p>Wir sind eine Gruppe von Studierenden in Architektur &amp; Raumplanung an der TU Wien und möchten eine Plattform für die Sichtbarkeit studentischer Konzepte und Entwürfe schaffen, abseits der typischen Semesterausstellungen – weil wir finden, dass Sichtbarkeit nicht von der Auswahl durch einzelne Lehrpersonen abhängig sein sollte.</p>
+        <p>Wir stellen ein bestimmtes Thema oder Schlagwort in den Raum:<br />Welche Aspekte deiner Arbeiten haben mit diesem Begriff etwas zu tun? Bist du in einem deiner Projekte auf das Thema gestoßen? War der Begriff vielleicht Thema in einem Entwurf, einer Hausarbeit etc. bei dir?</p>
+        <p>Wenn ja, erzähle uns wie und schick uns deinen Entwurf / deine Arbeit – auch wenn nur ein einzelner Aspekt deiner Arbeit dazu passt.<br />Das aktuelle Thema und die Upload-Links findest du hier auf der Website und auf unserer Instagram-Seite. Danke für euer Interesse!</p>
+      </div>
     </section>
 
     <nav id="tabsBar" class="tabs" aria-label="Bereiche">
@@ -1155,8 +1199,16 @@
       }
     }
 
+    const submissionsHero = document.getElementById("submissionsHero");
+    const heroAbout = document.getElementById("heroAbout");
+
     document.getElementById("brandHome").addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (window.scrollY > 40) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (submissionsHero) {
+        const isAbout = submissionsHero.classList.toggle("is-about");
+        if (heroAbout) heroAbout.setAttribute("aria-hidden", isAbout ? "false" : "true");
+      }
     });
 
     tabJobs.addEventListener("click", function () { switchTab("jobs", true); });
