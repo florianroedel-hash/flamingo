@@ -766,7 +766,17 @@
       }
 
       .panel {
-        padding: 22px max(24px, calc((100% - 1080px) / 2)) 24px;
+        padding: 22px 24px 24px;
+      }
+
+      .panel.is-collapsed {
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+
+      .panel-inner {
+        max-width: 1080px;
+        margin: 0 auto;
       }
 
       .controls {
@@ -881,44 +891,48 @@
       <div id="swipeTrack" class="swipe-track">
         <!-- PANEL 1: JOBS -->
         <section id="panelJobs" class="panel" aria-label="Architektur Jobs Wien">
-          <div class="controls">
-            <input
-              id="jobSearch"
-              class="search-input"
-              type="search"
-              placeholder="Suchen: Archicad, Revit, Praktikum, Büro …"
-              autocomplete="off"
-            />
-            <div id="jobChips" class="chip-strip"></div>
-          </div>
+          <div class="panel-inner">
+            <div class="controls">
+              <input
+                id="jobSearch"
+                class="search-input"
+                type="search"
+                placeholder="Suchen: Archicad, Revit, Praktikum, Büro …"
+                autocomplete="off"
+              />
+              <div id="jobChips" class="chip-strip"></div>
+            </div>
 
-          <div class="result-bar">
-            <span id="jobResultCount"></span>
-            <span id="hintToEvents" class="swipe-hint">Veranstaltungen <svg class="inline-arrow-svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5L10 6l-3.5 3.5"/></svg></span>
-          </div>
+            <div class="result-bar">
+              <span id="jobResultCount"></span>
+              <span id="hintToEvents" class="swipe-hint">Veranstaltungen <svg class="inline-arrow-svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5L10 6l-3.5 3.5"/></svg></span>
+            </div>
 
-          <div id="jobList" class="item-list"></div>
+            <div id="jobList" class="item-list"></div>
+          </div>
         </section>
 
         <!-- PANEL 2: VERANSTALTUNGEN -->
         <section id="panelEvents" class="panel is-collapsed" aria-label="Architektur Veranstaltungen Wien">
-          <div class="controls">
-            <input
-              id="eventSearch"
-              class="search-input"
-              type="search"
-              placeholder="Suchen: Vortrag, Ausstellung, TU Wien, MAK …"
-              autocomplete="off"
-            />
-            <div id="eventChips" class="chip-strip"></div>
-          </div>
+          <div class="panel-inner">
+            <div class="controls">
+              <input
+                id="eventSearch"
+                class="search-input"
+                type="search"
+                placeholder="Suchen: Vortrag, Ausstellung, TU Wien, MAK …"
+                autocomplete="off"
+              />
+              <div id="eventChips" class="chip-strip"></div>
+            </div>
 
-          <div class="result-bar">
-            <span id="eventResultCount"></span>
-            <span id="hintToJobs" class="swipe-hint"><svg class="inline-arrow-svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M10.5 6H2M5.5 2.5L2 6l3.5 3.5"/></svg> Jobs</span>
-          </div>
+            <div class="result-bar">
+              <span id="eventResultCount"></span>
+              <span id="hintToJobs" class="swipe-hint"><svg class="inline-arrow-svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M10.5 6H2M5.5 2.5L2 6l3.5 3.5"/></svg> Jobs</span>
+            </div>
 
-          <div id="eventList" class="item-list"></div>
+            <div id="eventList" class="item-list"></div>
+          </div>
         </section>
       </div>
     </main>
