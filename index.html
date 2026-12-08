@@ -345,7 +345,9 @@
       display: none;
       margin: 0 auto;
       max-width: 58ch;
-      text-align: center;
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
       color: #111111;
       font-size: 14px;
       line-height: 1.65;
@@ -767,7 +769,7 @@
     }
 
     .external-portals {
-      margin-top: 14px;
+      margin-top: 0;
       padding: 14px 0 18px;
       border-top: 1px solid #e5e5e5;
       font-size: 12px;
@@ -948,7 +950,7 @@
       }
 
       .panel {
-        padding: 22px 24px 24px;
+        padding: 22px 24px 0;
       }
 
       .panel.is-collapsed {
@@ -989,8 +991,9 @@
         grid-column: 1 / -1;
       }
 
-      #jobList .card:last-child {
-        border-bottom: 1px solid #e5e5e5;
+      #jobList .card:last-of-type,
+      #jobList .card:nth-last-of-type(2):nth-of-type(odd) {
+        border-bottom: none;
       }
 
       #eventList {
@@ -1015,9 +1018,11 @@
         grid-column: 1 / -1;
       }
 
-      #eventList .day-group:last-child .card:last-child,
-      #eventList > .card:last-child {
-        border-bottom: 1px solid #e5e5e5;
+      #eventList .day-group:last-child .card:last-of-type,
+      #eventList .day-group:last-child .card:nth-last-of-type(2):nth-of-type(odd),
+      #eventList > .card:last-of-type,
+      #eventList > .card:nth-last-of-type(2):nth-of-type(odd) {
+        border-bottom: none;
       }
 
       .card {
@@ -1060,7 +1065,8 @@
       <div id="heroAbout" class="hero-about" aria-hidden="true">
         <p>Wir sind eine Gruppe von Studierenden in Architektur &amp; Raumplanung an der TU Wien und möchten eine Plattform für die Sichtbarkeit studentischer Konzepte und Entwürfe schaffen, abseits der typischen Semesterausstellungen – weil wir finden, dass Sichtbarkeit nicht von der Auswahl durch einzelne Lehrpersonen abhängig sein sollte.</p>
         <p>Wir stellen ein bestimmtes Thema oder Schlagwort in den Raum:<br />Welche Aspekte deiner Arbeiten haben mit diesem Begriff etwas zu tun? Bist du in einem deiner Projekte auf das Thema gestoßen? War der Begriff vielleicht Thema in einem Entwurf, einer Hausarbeit etc. bei dir?</p>
-        <p>Wenn ja, erzähle uns wie und schick uns deinen Entwurf / deine Arbeit – auch wenn nur ein einzelner Aspekt deiner Arbeit dazu passt.<br />Das aktuelle Thema und die Upload-Links findest du hier auf der Website und auf unserer Instagram-Seite. Danke für euer Interesse!</p>
+        <p>Wenn ja, erzähle uns wie und schick uns deinen Entwurf / deine Arbeit – auch wenn nur ein einzelner Aspekt deiner Arbeit dazu passt.<br />Das aktuelle Thema und die Upload-Links findest du hier auf der Website und auf unserer Instagram-Seite.</p>
+        <p>Vielen Dank für euer Interesse!</p>
       </div>
     </section>
 
