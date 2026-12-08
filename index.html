@@ -721,6 +721,10 @@
       z-index: 15;
       background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(6px);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
@@ -728,6 +732,15 @@
       padding: 10px 0 7px;
       border-bottom: 1px solid #111111;
       color: #111111;
+    }
+
+    .day-relative {
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0.01em;
+      color: #666666;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .empty-state {
@@ -1670,6 +1683,25 @@
       );
     }
 
+    function formatRelativeDayLabel(dayKey) {
+      const m = String(dayKey || "").match(/(\d{1,2})\.(\d{1,2})\.(\d{2,4})/);
+      if (!m) return "";
+      const day = parseInt(m[1], 10);
+      const month = parseInt(m[2], 10) - 1;
+      let year = parseInt(m[3], 10);
+      if (year < 100) year += 2000;
+      const target = new Date(year, month, day);
+      if (isNaN(target.getTime())) return "";
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const diffDays = Math.round((target.getTime() - today.getTime()) / (24 * 60 * 60 * 1000));
+      if (diffDays === 0) return "heute";
+      if (diffDays === 1) return "morgen";
+      if (diffDays > 1) return "in " + diffDays + " Tagen";
+      if (diffDays === -1) return "gestern";
+      return "vor " + Math.abs(diffDays) + " Tagen";
+    }
+
     function renderEvents() {
       const q = eventQuery.trim().toLowerCase();
       const filtered = ALL_EVENTS.filter(function (ev) {
@@ -1739,7 +1771,12 @@
 
           html += '<div class="day-group">';
           if (dayKey !== "__nodate__") {
-            html += '<div class="day-heading">' + escapeHtml(dayKey) + '</div>';
+            const relLabel = formatRelativeDayLabel(dayKey);
+            html +=
+              '<div class="day-heading">' +
+                '<span>' + escapeHtml(dayKey) + '</span>' +
+                (relLabel ? '<span class="day-relative">' + escapeHtml(relLabel) + '</span>' : '') +
+              '</div>';
           }
 
           for (let i = 0; i < dayEvents.length; i++) {
