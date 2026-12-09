@@ -1188,7 +1188,8 @@
       <p>
         <strong>Hosting:</strong> Die statischen Dateien werden über <strong>GitHub Pages</strong> (GitHub, Inc.) bereitgestellt; dabei werden technisch notwendige Verbindungsdaten (insbesondere IP-Adresse) in Server-Logs verarbeitet.<br />
         <strong>Live-Datenabruf:</strong> Zur Aktualisierung der öffentlichen Veranstaltungs- und Job-Übersicht ruft dein Browser im Hintergrund einen öffentlichen JSON-Datenendpunkt über <strong>Google Apps Script</strong> ab und speichert diesen Zwischenstand lokal im Browser (<code>localStorage</code>) zur schnelleren Darstellung.<br />
-        <strong>Externe Links &amp; Einsendungen:</strong> Weiterleitungen zu Veranstaltern, Stellenportalen, Instagram sowie Einreichungsformularen (<code>tally.so</code>) führen auf externe Dienste mit eigenen Datenschutzbestimmungen.
+        <strong>Externe Links:</strong> Weiterleitungen zu Veranstaltern, Stellenportalen und Instagram führen auf externe Dienste mit eigenen Datenschutzbestimmungen.<br />
+        <strong>Einreichungsformular:</strong> Bei einer freiwilligen Projekt-Einreichung über <a href="./submit/">flamingovienna.page/submit</a> werden deine Angaben und Dateien über Google Apps Script privat in Google Drive gespeichert, um deine Arbeit zu prüfen, zu layouten und gemäß deiner Auswahl zu veröffentlichen. Bestätigungs-E-Mails und optionale 24-Stunden-Zwischenspeicherungen werden über Gmail/Google Apps Script abgewickelt; Zwischengespeicherte Entwürfe werden nach 24 Stunden automatisch gelöscht. Auskunft, Widerruf und Löschung jederzeit per E-Mail an <a href="mailto:flamingo.vienna@gmail.com">flamingo.vienna@gmail.com</a>.
       </p>
     </div>
   </div>
@@ -1384,25 +1385,22 @@
 
       const items = [];
       if (deTitle) {
-        items.push({ label: deTitle, url: deUrl });
+        items.push({ label: deTitle, url: "./submit/?lang=de" });
       }
       if (enTitle) {
-        items.push({ label: enTitle, url: enUrl || deUrl });
+        items.push({ label: enTitle, url: "./submit/?lang=en" });
       }
 
       if (items.length === 0) {
         container.innerHTML = '<span class="hero-theme-link is-static">' + (hasLoadedData ? 'Aktuelles Thema' : '…') + '</span>';
       } else {
         container.innerHTML = items.map(function (item) {
-          if (isSafeUrl(item.url)) {
-            return (
-              '<a class="hero-theme-link" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' +
-                '<span>' + escapeHtml(item.label) + '</span>' +
-                '<span class="hero-arrow"><svg class="hero-arrow-svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></span>' +
-              '</a>'
-            );
-          }
-          return '<span class="hero-theme-link is-static">' + escapeHtml(item.label) + '</span>';
+          return (
+            '<a class="hero-theme-link" href="' + escapeHtml(item.url) + '">' +
+              '<span>' + escapeHtml(item.label) + '</span>' +
+              '<span class="hero-arrow"><svg class="hero-arrow-svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></span>' +
+            '</a>'
+          );
         }).join("");
       }
 

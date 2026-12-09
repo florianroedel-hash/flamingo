@@ -1,0 +1,2847 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>flamingo — Einreichung // Submission</title>
+  <meta name="description" content="Reiche dein studentisches Projekt aus Architektur & Raumplanung an der TU Wien bei flamingo ein." />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="apple-touch-icon" href="../favicon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://flamingovienna.page/submit/" />
+  <meta property="og:title" content="flamingo — Einreichung // Submission" />
+  <meta property="og:description" content="Reiche dein Projekt aus Architektur & Raumplanung (TU Wien) bei flamingo ein." />
+  <meta property="og:image" content="https://flamingovienna.page/og-image.png" />
+  <style>
+    :root {
+      --accent: #20DC77;
+      --ink: #111111;
+      --muted: #666666;
+      --line: #e2e2e2;
+      --bg: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Sticky Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      gap: 12px;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .brand-mark:hover {
+      opacity: 0.72;
+    }
+
+    .brand-mark-logo {
+      height: 20px;
+      width: auto;
+      display: block;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .step-indicator {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+    }
+
+    .lang-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      color: var(--ink);
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Accent progress hairline */
+    .progress-rail {
+      position: sticky;
+      top: 50px;
+      z-index: 35;
+      height: 3px;
+      background: #efefef;
+      width: 100%;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 50%;
+      background: var(--accent);
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Theme Hero Strip */
+    .theme-banner {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 26px 0 28px;
+      transition: padding 0.2s ease;
+    }
+
+    .theme-banner.compact {
+      padding: 16px 0 18px;
+    }
+
+    .theme-banner-inner {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .banner-kicker {
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+      opacity: 0.88;
+      margin-bottom: 4px;
+    }
+
+    .banner-title {
+      margin: 0;
+      font-size: clamp(26px, 5.5vw, 40px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+
+    .banner-intro {
+      margin: 12px auto 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      opacity: 0.94;
+      max-width: 560px;
+    }
+
+    .theme-banner.compact .banner-intro {
+      display: none;
+    }
+
+    /* Mode Switcher Tabs (New submission vs. Follow-up, aligned to form width) */
+    .mode-tabs-wrap {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid #e2e2e2;
+    }
+
+    .mode-tab {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      padding: 12px 8px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: center;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .mode-tab:hover {
+      color: var(--ink);
+    }
+
+    .mode-tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .code-input {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .code-card {
+      margin: 22px 0 0;
+      padding: 16px;
+      border: 1.5px solid var(--ink);
+      background: #fafafa;
+    }
+
+    .code-card-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .code-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1px solid #d8d8d8;
+      padding: 6px 12px;
+    }
+
+    .code-meta {
+      font-size: 12.5px;
+      color: #444444;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Laptop handoff bar & expandable drawer (aligned to form width) */
+    .handoff-bar {
+      max-width: 660px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+    }
+
+    .handoff-inner {
+      border: 1px solid #e0e0e0;
+      background: #fafafa;
+      padding: 10px 12px;
+    }
+
+    .handoff-trigger-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .handoff-prompt {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .handoff-toggle {
+      appearance: none;
+      background: #ffffff;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .handoff-toggle:hover,
+    .handoff-toggle.open {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .handoff-drawer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e2e2;
+      display: none;
+    }
+
+    .handoff-drawer.open {
+      display: block;
+    }
+
+    .handoff-status {
+      font-size: 12px;
+      color: #333333;
+      margin-bottom: 10px;
+    }
+
+    .handoff-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .handoff-chip {
+      appearance: none;
+      background: #ffffff;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.12s ease;
+    }
+
+    .handoff-chip:hover {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .handoff-chip.is-done {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .handoff-mail-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .handoff-mail-row .input {
+      flex: 1 1 220px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .handoff-privacy {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #777777;
+    }
+
+    .mail-status-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--accent);
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      display: none;
+    }
+
+    .mail-status-box.show {
+      display: block;
+    }
+
+    .draft-restored-banner {
+      max-width: 620px;
+      width: calc(100% - 40px);
+      margin: 12px auto 0;
+      padding: 9px 12px;
+      border: 1px solid var(--accent);
+      background: #f3fff8;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .draft-restored-banner.show {
+      display: flex;
+    }
+
+    /* Main Form Shell */
+    .form-shell {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 26px 20px 64px;
+    }
+
+    .page {
+      display: none;
+      animation: fadeUp 0.18s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-heading {
+      margin: 28px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .section-heading:first-child {
+      margin-top: 0;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .field-row-2 {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .req {
+      color: var(--accent);
+      margin-left: 3px;
+      font-weight: 700;
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 4px 0 0;
+      line-height: 1.4;
+    }
+
+    .field-hint-top {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: -2px 0 7px;
+      line-height: 1.4;
+    }
+
+    .sub-indent {
+      margin-top: 9px;
+    }
+
+    .input,
+    .textarea {
+      width: 100%;
+      border: 1px solid #cccccc;
+      background: #ffffff;
+      color: var(--ink);
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 13.5px;
+      border-radius: 0;
+      outline: none;
+      transition: border-color 0.14s ease;
+    }
+
+    .input:focus,
+    .textarea:focus {
+      border-color: var(--ink);
+    }
+
+    .input::placeholder,
+    .textarea::placeholder {
+      color: #999999;
+    }
+
+    .textarea {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .textarea.compact-grow {
+      min-height: 40px;
+      height: 40px;
+      resize: none;
+      overflow: hidden;
+    }
+
+    /* Pill Choices & Checkboxes */
+    .choice-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border: 1px solid #d0d0d0;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 500;
+      user-select: none;
+      transition: all 0.12s ease;
+    }
+
+    .pill-choice:hover {
+      border-color: var(--ink);
+    }
+
+    .pill-choice.checked {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .pill-choice input {
+      display: none;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #d4d4d4;
+      cursor: pointer;
+      user-select: none;
+      font-size: 13px;
+      line-height: 1.45;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .check-item:hover {
+      border-color: var(--ink);
+    }
+
+    .check-item.checked {
+      border-color: var(--ink);
+      background: #fafafa;
+    }
+
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid var(--ink);
+      background: #ffffff;
+      margin: 2px 0 0;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"]:checked {
+      background: var(--ink);
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      content: "";
+      width: 8px;
+      height: 4.5px;
+      border-left: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      transform: rotate(-45deg) translate(1px, -1px);
+    }
+
+    /* Praise callout */
+    .praise-banner {
+      margin: -8px 0 16px;
+      padding: 8px 12px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.01em;
+      display: inline-block;
+    }
+
+    /* Compact Team Rows */
+    .person-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .person-row {
+        grid-template-columns: 1.15fr 1fr;
+      }
+      .person-row.has-remove {
+        grid-template-columns: 1.15fr 1fr 34px;
+      }
+    }
+
+    .person-row.has-remove {
+      position: relative;
+      padding-left: 10px;
+      border-left: 2px solid var(--ink);
+    }
+
+    .btn-add-person {
+      appearance: none;
+      background: #ffffff;
+      border: 1px dashed #999999;
+      color: var(--ink);
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .btn-add-person:hover {
+      border-color: var(--ink);
+      border-style: solid;
+      background: #fafafa;
+    }
+
+    .btn-remove-person {
+      appearance: none;
+      background: transparent;
+      border: 1px solid #cccccc;
+      color: var(--ink);
+      height: 38px;
+      width: 100%;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
+      transition: all 0.12s ease;
+    }
+
+    .btn-remove-person:hover {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Interactive Spectrum Field */
+    .spectrum-wrap {
+      border: 1px solid var(--ink);
+      background: #ffffff;
+    }
+
+    .spectrum-canvas {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      cursor: crosshair;
+      touch-action: none;
+      user-select: none;
+      overflow: hidden;
+      background-image:
+        linear-gradient(to right, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 17, 17, 0.06) 1px, transparent 1px);
+      background-size: 10% 25%;
+    }
+
+    .spectrum-axis-y {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: rgba(17, 17, 17, 0.32);
+      pointer-events: none;
+    }
+
+    .spectrum-axis-x {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: rgba(17, 17, 17, 0.16);
+      pointer-events: none;
+    }
+
+    .spectrum-pole-left,
+    .spectrum-pole-right {
+      position: absolute;
+      top: 14px;
+      font-size: clamp(16px, 3.6vw, 22px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: rgba(17, 17, 17, 0.82);
+      pointer-events: none;
+    }
+
+    .spectrum-pole-left { left: 14px; }
+    .spectrum-pole-right { right: 14px; }
+
+    .spectrum-empty-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      color: #888888;
+      pointer-events: none;
+      text-align: center;
+      padding: 26px 24px 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .spectrum-canvas.has-point .spectrum-empty-hint {
+      opacity: 0;
+    }
+
+    .crosshair-v,
+    .crosshair-h {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .crosshair-v {
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--accent);
+    }
+
+    .crosshair-h {
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .spectrum-canvas.has-point .crosshair-v,
+    .spectrum-canvas.has-point .crosshair-h {
+      opacity: 0.55;
+    }
+
+    .spectrum-dot {
+      position: absolute;
+      width: 34px;
+      height: 48px;
+      background-color: var(--accent);
+      -webkit-mask-image: url("../favicon.png");
+      mask-image: url("../favicon.png");
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      transform: translate(-50%, -50%) scale(0);
+      pointer-events: none;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .spectrum-canvas.has-point .spectrum-dot {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Combined Dropzone + Link */
+    .dropzone {
+      border: 1.5px dashed #999999;
+      padding: 22px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      background: #ffffff;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--ink);
+      background: #f7f7f7;
+    }
+
+    .dropzone-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      margin-bottom: 3px;
+    }
+
+    .dropzone-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .file-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      border: 1px solid #e0e0e0;
+      font-size: 12.5px;
+    }
+
+    .file-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .file-thumb {
+      width: 32px;
+      height: 32px;
+      object-fit: cover;
+      border: 1px solid #dddddd;
+      flex-shrink: 0;
+    }
+
+    .file-badge {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+
+    .file-meta { min-width: 0; }
+
+    .file-name {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-size {
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .file-remove {
+      appearance: none;
+      background: transparent;
+      border: 1px solid #cccccc;
+      color: var(--ink);
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .file-remove:hover {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .or-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .or-divider::before,
+    .or-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #e5e5e5;
+    }
+
+    .laptop-callout {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border: 1px dashed #bdbdbd;
+      background: #fafafa;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Privacy & Error */
+    .privacy-footer-note {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .error-box {
+      margin: 14px 0 0;
+      padding: 10px 12px;
+      border: 1px solid var(--accent);
+      color: #ffffff;
+      background: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .error-box.show {
+      display: block;
+    }
+
+    /* Live Upload Progress Box */
+    .upload-progress {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--ink);
+      background: #fafafa;
+      display: none;
+    }
+
+    .upload-progress.show {
+      display: block;
+    }
+
+    .upload-progress-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .upload-progress-rail {
+      height: 4px;
+      background: #e5e5e5;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .upload-progress-bar {
+      height: 100%;
+      width: 12%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    /* Navigation Actions */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid #e5e5e5;
+    }
+
+    .btn-primary {
+      appearance: none;
+      background: var(--ink);
+      color: #ffffff;
+      border: 1px solid var(--ink);
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      appearance: none;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid #cccccc;
+      padding: 10px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.14s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+    }
+
+    .inline-arrow {
+      width: 0.9em;
+      height: 0.9em;
+      display: inline-block;
+    }
+
+    /* Thank you page */
+    .thanks-title {
+      font-size: clamp(28px, 6vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px;
+    }
+
+    .thanks-copy p {
+      font-size: 14.5px;
+      line-height: 1.65;
+      margin: 0 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-left">
+      <a href="../" class="brand-mark" aria-label="Zurück zu flamingo">
+        <img src="../favicon.png" alt="" class="brand-mark-logo" />
+        <span>flamingo</span>
+      </a>
+    </div>
+    <div class="top-right">
+      <span id="stepIndicator" class="step-indicator">1 / 2</span>
+      <div class="lang-switch" role="group" aria-label="Sprache">
+        <button id="langDe" class="lang-btn active" type="button">DE</button>
+        <button id="langEn" class="lang-btn" type="button">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="progress-rail"><div id="progressFill" class="progress-fill"></div></div>
+
+  <section id="themeBanner" class="theme-banner">
+    <div class="theme-banner-inner">
+      <div class="banner-kicker">einsendungen // submissions</div>
+      <h1 id="themeHeading" class="banner-title">„Knappheit &amp; Überfluss“</h1>
+      <p class="banner-intro" data-i18n="bannerIntro"></p>
+    </div>
+  </section>
+
+  <!-- Mode Switcher: New Submission vs. Follow-up Upload -->
+  <div id="modeTabsWrap" class="mode-tabs-wrap">
+    <div class="mode-tabs" role="tablist">
+      <button id="tabModeNew" class="mode-tab active" type="button" role="tab" aria-selected="true" data-i18n="tabModeNew"></button>
+      <button id="tabModeFollowup" class="mode-tab" type="button" role="tab" aria-selected="false" data-i18n="tabModeFollowup"></button>
+    </div>
+  </div>
+
+  <!-- Laptop Handoff & Save-for-Later Bar -->
+  <div id="handoffBar" class="handoff-bar">
+    <div class="handoff-inner">
+      <div class="handoff-trigger-row">
+        <span class="handoff-prompt" data-i18n="handoffPrompt"></span>
+        <button id="handoffToggle" class="handoff-toggle" type="button">
+          <span data-i18n="handoffBtn"></span>
+          <svg class="inline-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
+        </button>
+      </div>
+
+      <div id="handoffDrawer" class="handoff-drawer">
+        <div id="handoffStatus" class="handoff-status"></div>
+
+        <div class="handoff-actions">
+          <button id="btnNativeShare" class="handoff-chip" type="button" data-i18n="btnNativeShare"></button>
+          <button id="btnCopyDraft" class="handoff-chip" type="button" data-i18n="btnCopyDraft"></button>
+          <button id="btnMailtoDraft" class="handoff-chip" type="button" data-i18n="btnMailtoDraft"></button>
+        </div>
+
+        <div class="handoff-mail-row">
+          <input id="handoffEmail" class="input" type="email" data-i18n-placeholder="handoffEmailPh" />
+          <button id="btnSendDraftEmail" class="handoff-chip" type="button" data-i18n="btnSendEmail"></button>
+        </div>
+        <div class="handoff-privacy" data-i18n="handoffPrivacy"></div>
+
+        <div id="mailStatusBox" class="mail-status-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="draftRestoredBanner" class="draft-restored-banner">
+    <span data-i18n="draftRestored"></span>
+    <button id="closeDraftBanner" class="file-remove" type="button" aria-label="Close">&times;</button>
+  </div>
+
+  <main class="form-shell">
+    <!-- STEP 1: GENERAL & TEAM -->
+    <section id="page1" class="page active">
+      <h2 class="section-heading" data-i18n="secGeneral"></h2>
+
+      <div class="field">
+        <label class="field-label" for="email"><span data-i18n="emailLabel"></span><span class="req">*</span></label>
+        <input id="email" class="input" type="email" placeholder="1234556@tuwien.ac.at" autocomplete="email" />
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span data-i18n="semesterLabel"></span><span class="req">*</span></div>
+        <div class="choice-grid" id="semesterGroup"></div>
+        <div id="semesterOtherWrap" class="sub-indent hidden">
+          <input id="semesterOther" class="input" type="text" data-i18n-placeholder="semesterOtherPh" />
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span data-i18n="projTypeLabel"></span><span class="req">*</span></div>
+        <div class="choice-grid" id="projTypeGroup">
+          <label class="pill-choice"><input type="checkbox" name="projType" value="university_course" /><span data-i18n="typeCourse"></span></label>
+          <label class="pill-choice"><input type="checkbox" name="projType" value="personal" /><span data-i18n="typePersonal"></span></label>
+          <label class="pill-choice"><input type="checkbox" name="projType" value="competition" /><span data-i18n="typeCompetition"></span></label>
+          <label class="pill-choice"><input type="checkbox" name="projType" value="custom_flamingo" /><span data-i18n="typeCustom"></span></label>
+          <label class="pill-choice"><input type="checkbox" name="projType" value="other" /><span data-i18n="other"></span></label>
+        </div>
+        <div id="projTypeOtherWrap" class="sub-indent hidden">
+          <input id="projTypeOther" class="input" type="text" data-i18n-placeholder="projTypeOtherPh" />
+        </div>
+      </div>
+
+      <div id="praiseBanner" class="praise-banner hidden" data-i18n="praise"></div>
+
+      <!-- Conditional: University course -->
+      <div id="courseFields" class="field field-row-2 hidden">
+        <div>
+          <label class="field-label" for="courseName"><span data-i18n="courseLabel"></span><span class="req">*</span></label>
+          <input id="courseName" class="input" type="text" data-i18n-placeholder="coursePh" />
+        </div>
+        <div>
+          <label class="field-label" for="professor"><span data-i18n="profLabel"></span><span class="req">*</span></label>
+          <input id="professor" class="input" type="text" placeholder="Otto Wagner himself" />
+        </div>
+      </div>
+
+      <!-- Conditional: Competition -->
+      <div id="competitionFields" class="field hidden">
+        <div class="field-row-2" style="margin-bottom: 10px;">
+          <div>
+            <label class="field-label" for="compName" data-i18n="compLabel"></label>
+            <input id="compName" class="input" type="text" data-i18n-placeholder="compPh" />
+          </div>
+          <div>
+            <label class="field-label" for="compResult" data-i18n="compResultLabel"></label>
+            <input id="compResult" class="input" type="text" data-i18n-placeholder="compResultPh" />
+          </div>
+        </div>
+        <div style="max-width: 260px;">
+          <label class="field-label" for="embargoUntil" data-i18n="embargoLabel"></label>
+          <input id="embargoUntil" class="input" type="date" />
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label" data-i18n="extraChannelsLabel"></div>
+        <div class="choice-grid">
+          <label class="pill-choice"><input type="checkbox" id="consentWeb" /><span data-i18n="consentWeb"></span></label>
+          <label class="pill-choice"><input type="checkbox" id="consentPrint" /><span data-i18n="consentPrint"></span></label>
+        </div>
+        <div class="field-hint" data-i18n="extraChannelsHint"></div>
+      </div>
+
+      <h2 class="section-heading" data-i18n="secTeam"></h2>
+
+      <div class="field">
+        <div class="field-label"><span data-i18n="authorRowLabel"></span><span class="req">*</span></div>
+        <div class="person-row">
+          <input id="authorName" class="input" type="text" data-i18n-placeholder="namePh" autocomplete="name" />
+          <input id="authorInsta" class="input" type="text" data-i18n-placeholder="instaOptPh" />
+        </div>
+        <div class="field-hint" data-i18n="instaRowHint"></div>
+
+        <div id="membersList" class="sub-indent"></div>
+
+        <button id="btnAddMember" class="btn-add-person" type="button">
+          <span>+</span>
+          <span data-i18n="addMemberBtn"></span>
+        </button>
+
+        <div id="collabConsentWrap" class="field-hint hidden" data-i18n="collabConsentNote"></div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="aboutTeam" data-i18n="aboutTeamLabel"></label>
+        <textarea id="aboutTeam" class="textarea compact-grow" rows="1" data-i18n-placeholder="aboutTeamPh"></textarea>
+      </div>
+
+      <div id="errorPage1" class="error-box"></div>
+
+      <div class="nav-actions" style="justify-content: flex-end;">
+        <button id="btnPage1Next" class="btn-primary" type="button">
+          <span data-i18n="btnNext"></span>
+          <svg class="inline-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M1.5 6h8.5M6.5 2.5L10 6l-3.5 3.5"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 2: PROJECT, SPECTRUM & UPLOAD -->
+    <section id="page2" class="page">
+      <h2 class="section-heading" data-i18n="secProject"></h2>
+
+      <div class="field">
+        <label class="field-label" for="projectTitle"><span data-i18n="projTitleLabel"></span><span class="req">*</span></label>
+        <input id="projectTitle" class="input" type="text" data-i18n-placeholder="projTitlePh" />
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="projectDesc"><span data-i18n="projDescLabel"></span><span class="req">*</span></label>
+        <textarea id="projectDesc" class="textarea" data-i18n-placeholder="projDescPh"></textarea>
+      </div>
+
+      <!-- Interactive Graphic Spectrum Field -->
+      <div class="field" id="spectrumField">
+        <div class="field-label"><span data-i18n="spectrumLabel"></span><span class="req">*</span></div>
+        <div class="field-hint-top" data-i18n="spectrumHint"></div>
+        <div class="spectrum-wrap">
+          <div id="spectrumCanvas" class="spectrum-canvas" tabindex="0" role="slider" aria-valuemin="-5" aria-valuemax="5" aria-valuenow="0">
+            <div class="spectrum-axis-y"></div>
+            <div class="spectrum-axis-x"></div>
+            <span class="spectrum-pole-left" data-i18n="poleLeft"></span>
+            <span class="spectrum-pole-right" data-i18n="poleRight"></span>
+            <div class="spectrum-empty-hint" data-i18n="spectrumTapHint"></div>
+            <div id="crosshairV" class="crosshair-v"></div>
+            <div id="crosshairH" class="crosshair-h"></div>
+            <div id="spectrumDot" class="spectrum-dot"></div>
+          </div>
+        </div>
+        <div class="sub-indent">
+          <label class="field-label" for="spectrumReason"><span data-i18n="spectrumReasonLabel"></span><span class="req">*</span></label>
+          <textarea id="spectrumReason" class="textarea compact-grow" rows="1" data-i18n-placeholder="spectrumReasonPh"></textarea>
+        </div>
+      </div>
+
+      <!-- Combined Upload + Filesharing Link -->
+      <div class="field">
+        <div class="field-label"><span data-i18n="uploadCombinedLabel"></span><span class="req">*</span></div>
+        <div class="field-hint-top" data-i18n="uploadHint"></div>
+        <input id="fileInput" type="file" multiple hidden />
+        <div id="dropzone" class="dropzone" tabindex="0">
+          <div class="dropzone-title" data-i18n="dropTitle"></div>
+          <div class="dropzone-sub" data-i18n="dropSub"></div>
+        </div>
+        <div id="fileList" class="file-list"></div>
+
+        <div class="or-divider"><span data-i18n="orLinkDivider"></span></div>
+        <input id="shareLink" class="input" type="url" data-i18n-placeholder="shareLinkPh" />
+
+        <div class="laptop-callout">
+          <span data-i18n="page2LaptopHint"></span>
+          <button id="btnPage2Laptop" class="handoff-toggle" type="button" data-i18n="page2LaptopBtn"></button>
+        </div>
+      </div>
+
+      <!-- Single optional AI field -->
+      <div class="field">
+        <label class="field-label" for="aiReason" data-i18n="aiFieldLabel"></label>
+        <input id="aiReason" class="input" type="text" data-i18n-placeholder="aiFieldPh" />
+      </div>
+
+      <!-- Combined TU Wien + Rights + Instagram Confirmation -->
+      <div class="field">
+        <label class="check-item" id="finalConsentWrap">
+          <input type="checkbox" id="finalConsent" />
+          <span><span data-i18n="finalConsentLabel"></span><span class="req">*</span></span>
+        </label>
+        <div class="privacy-footer-note" data-i18n="privacySubmitNote"></div>
+      </div>
+
+      <div id="errorPage2" class="error-box"></div>
+
+      <div id="uploadProgressMain" class="upload-progress">
+        <div id="uploadProgressMainText" class="upload-progress-text"></div>
+        <div class="upload-progress-rail"><div id="uploadProgressMainBar" class="upload-progress-bar"></div></div>
+      </div>
+
+      <div class="nav-actions">
+        <button id="btnPage2Back" class="btn-secondary" type="button" data-i18n="btnBack"></button>
+        <button id="btnSubmit" class="btn-primary" type="button">
+          <span data-i18n="btnSubmit"></span>
+          <svg class="inline-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M1.5 6h8.5M6.5 2.5L10 6l-3.5 3.5"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- FOLLOW-UP MODE: ADD FILES WITH CODE -->
+    <section id="pageFollowup" class="page">
+      <h2 class="section-heading" data-i18n="secFollowup"></h2>
+      <p class="field-hint-top" style="margin-bottom: 18px;" data-i18n="followupIntro"></p>
+
+      <div class="field">
+        <label class="field-label" for="followupCode"><span data-i18n="followupCodeLabel"></span><span class="req">*</span></label>
+        <input id="followupCode" class="input code-input" type="text" inputmode="numeric" maxlength="4" placeholder="4829" autocomplete="off" spellcheck="false" />
+        <div class="field-hint" data-i18n="followupCodeHint"></div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span data-i18n="followupUploadLabel"></span><span class="req">*</span></div>
+        <div class="field-hint-top" data-i18n="uploadHint"></div>
+        <input id="followupFileInput" type="file" multiple hidden />
+        <div id="followupDropzone" class="dropzone" tabindex="0">
+          <div class="dropzone-title" data-i18n="dropTitle"></div>
+          <div class="dropzone-sub" data-i18n="dropSub"></div>
+        </div>
+        <div id="followupFileList" class="file-list"></div>
+
+        <div class="or-divider"><span data-i18n="orLinkDivider"></span></div>
+        <input id="followupLink" class="input" type="url" data-i18n-placeholder="shareLinkPh" />
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="followupNote" data-i18n="followupNoteLabel"></label>
+        <textarea id="followupNote" class="textarea compact-grow" rows="1" data-i18n-placeholder="followupNotePh"></textarea>
+      </div>
+
+      <div id="errorFollowup" class="error-box"></div>
+
+      <div id="uploadProgressFollowup" class="upload-progress">
+        <div id="uploadProgressFollowupText" class="upload-progress-text"></div>
+        <div class="upload-progress-rail"><div id="uploadProgressFollowupBar" class="upload-progress-bar"></div></div>
+      </div>
+
+      <div class="nav-actions" style="justify-content: flex-end;">
+        <button id="btnFollowupSubmit" class="btn-primary" type="button">
+          <span data-i18n="btnFollowupSubmit"></span>
+          <svg class="inline-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M1.5 6h8.5M6.5 2.5L10 6l-3.5 3.5"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 3: THANK YOU -->
+    <section id="page3" class="page">
+      <h2 id="thanksHeading" class="thanks-title" data-i18n="thanksTitle"></h2>
+      <div id="thanksCopyNew" class="thanks-copy">
+        <p data-i18n="thanks1"></p>
+        <p data-i18n="thanks2"></p>
+      </div>
+      <div id="thanksCopyFollowup" class="thanks-copy hidden">
+        <p id="thanksFollowupMsg"></p>
+        <p data-i18n="thanks2"></p>
+      </div>
+
+      <div id="thanksCodeCard" class="code-card">
+        <div class="code-card-kicker" data-i18n="codeCardKicker"></div>
+        <div class="code-row">
+          <div id="generatedCodeDisplay" class="code-value">4829</div>
+          <button id="btnCopyCode" class="handoff-chip" type="button" data-i18n="btnCopyCode"></button>
+        </div>
+        <p id="codeCardMeta" class="code-meta"></p>
+      </div>
+
+      <div class="nav-actions">
+        <a href="../" class="btn-secondary" data-i18n="btnBackToPortal"></a>
+        <button id="btnRestart" class="btn-secondary" type="button" data-i18n="btnRestart"></button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SUBMIT_API_URL = "https://script.google.com/macros/s/AKfycbyElsrhk4kgKZyUqRMxYz6O55gZhhuqJhyOVDRpPnvAlKh9c-XdsCh0pvis1G_B0VW2JA/exec";
+    const PORTAL_API_URL = "https://script.google.com/macros/s/AKfycbxQ81wBj9RVpn6dsY7jtC-xHAJIhi-xk9-vTipgYYU_hsBM5Yl4X-FCCQDHfwX4ltO1/exec?format=json";
+    const PORTAL_SNAPSHOT_URL = "../data.json";
+    const PORTAL_CACHE_KEY = "FLAMINGO_PORTAL_DATA_V2";
+    const MAX_SINGLE_FILE_BYTES = 20 * 1024 * 1024; // 20 MB pro Einzeldatei
+
+    const I18N = {
+      de: {
+        themeTitle: "„Knappheit & Überfluss“",
+        bannerIntro: "Pläne, Skizzen, Fotos, Videos, Texte – alles, was zum Thema passt, darf eingesendet werden. Wir übernehmen das Layout! Aktuell offen für Studierende & Alumni der TU Wien.",
+        tabModeNew: "Neue Einreichung",
+        tabModeFollowup: "Dateien nachreichen",
+        secFollowup: "dateien nachreichen",
+        followupIntro: "Du hast schon ein Projekt eingereicht und möchtest noch Bilder, Pläne oder einen Link ergänzen? Gib einfach deinen Projekt-Code aus der Bestätigungs-E-Mail ein.",
+        followupCodeLabel: "Dein Projekt-Code",
+        followupCodeHint: "4-stelliger Zahlencode aus deiner Bestätigungs-Mail (z. B. 4829).",
+        followupUploadLabel: "Weitere Dateien oder Filesharing-Link",
+        followupNoteLabel: "Kurze Notiz (optional)",
+        followupNotePh: "z. B. aktualisierte Grundrisse, alte Datei bitte ersetzen …",
+        btnFollowupSubmit: "Nachreichung absenden",
+        codeCardKicker: "Dein Nachreichungs-Code",
+        btnCopyCode: "Code kopieren",
+        btnCodeCopied: "✓ Code kopiert",
+        codeCardMeta: "Diesen Code und einen Direkt-Link schicken wir dir automatisch an {email}. Damit kannst du jederzeit noch Dateien zu deinem Projekt nachreichen.",
+        thanksFollowupTitle: "Nachreichung erhalten",
+        thanksFollowupMsg: "Deine neuen Dateien wurden deiner Einreichung {code} hinzugefügt. Falls du eine Notiz angegeben hast, sehen wir sie direkt beim Layouten.",
+        errFollowupCode: "Bitte gib deinen 4-stelligen Projekt-Code ein (z. B. 4829).",
+        errCodeNotFound: "Kein Projekt mit dem Code {code} gefunden — bitte prüfe deinen Code aus der Bestätigungs-E-Mail.",
+        errFileTooLarge: "Die Datei „{name}“ ist größer als 20 MB. Nutze für sehr große Dateien bitte einen Filesharing-Link (Drive / WeTransfer).",
+        errServerGeneric: "Beim Senden ist ein Fehler aufgetreten ({detail}). Bitte versuche es noch einmal oder schreib uns kurz auf Instagram (@flamingo.architektur).",
+        progCreate: "Speichere Angaben …",
+        progUpload: "Lade Datei {idx} von {total} hoch ({name}) …",
+        progFinalize: "Schließe Einreichung ab …",
+        progFollowupCheck: "Prüfe Projekt-Code {code} …",
+        mailSending: "Sende E-Mail …",
+        mailSentOk: "✓ E-Mail mit deinem Weiter-Link wurde an {email} gesendet! (24 Stunden gültig)",
+        handoffPrompt: "Dateien am Laptop oder später weiterbearbeiten?",
+        handoffBtn: "An Laptop senden / sichern",
+        handoffStatusEmpty: "Schicke dir den direkten Abgabe-Link auf deinen Laptop (AirDrop, WhatsApp, Kopieren oder E-Mail).",
+        handoffStatusDraft: "Dein bisheriger Stand (alle Angaben & Position im Themenfeld) wird unter einem kurzen Link für 24 Stunden gespeichert und danach automatisch gelöscht.",
+        draftExpired: "Dieser gespeicherte Entwurf ist nach 24 Stunden abgelaufen — bitte fülle das Formular einfach neu aus.",
+        btnPreparingLink: "Erstelle Link …",
+        btnNativeShare: "Teilen / AirDrop",
+        btnCopyDraft: "Link kopieren",
+        btnCopied: "✓ Link kopiert",
+        btnMailtoDraft: "In Mail-App öffnen",
+        handoffEmailPh: "deine@email.at (für Erinnerungs-Link)",
+        btnSendEmail: "Per E-Mail senden",
+        handoffPrivacy: "Datenschutz: Deine E-Mail wird nur einmalig zum Versand dieses Links genutzt und nicht gespeichert.",
+        mailInvalidErr: "Bitte gib eine gültige E-Mail-Adresse ein.",
+        draftRestored: "✓ Dein gespeicherter Entwurf wurde wiederhergestellt — du kannst direkt weitermachen!",
+        secGeneral: "allgemeines",
+        emailLabel: "E-Mail (für Rückfragen)",
+        semesterLabel: "Aus welchem Semester stammen die Dokumente?",
+        other: "Sonstiges",
+        semesterOtherPh: "z. B. SS 25",
+        projTypeLabel: "Das Projekt ist ein …",
+        typeCourse: "Unikurs",
+        typePersonal: "Persönlich",
+        typeCompetition: "Wettbewerb",
+        typeCustom: "Extra für flamingo",
+        projTypeOtherPh: "Bitte kurz beschreiben …",
+        praise: "ihr seid die besten!",
+        courseLabel: "Kurs",
+        coursePh: "z. B. Entwerfen / Modul …",
+        profLabel: "Professor:in",
+        compLabel: "Wettbewerb",
+        compPh: "welcher Wettbewerb?",
+        embargoLabel: "Embargo bis",
+        compResultLabel: "Platzierung",
+        compResultPh: "z. B. 1. Platz",
+        extraChannelsLabel: "Zusätzlich auch veröffentlichen auf (optional)",
+        consentWeb: "Website",
+        consentPrint: "Print-Ausgaben",
+        extraChannelsHint: "Instagram (Post / Story / Reel) ist Standard für die Einreichung.",
+        secTeam: "du & dein team",
+        authorRowLabel: "Dein Name & Instagram",
+        namePh: "Vorname, Nachname",
+        instaOptPh: "@instagram (optional)",
+        instaRowHint: "Wenn du dein Instagram-Profil einträgst, verlinken wir dich – sonst einfach leer lassen.",
+        memberNamePh: "Mitbearbeiter:in (Vorname, Nachname)",
+        addMemberBtn: "Mitbearbeiter:in hinzufügen",
+        collabConsentNote: "Bitte trage nur Mitbearbeiter:innen ein, die mit der Veröffentlichung ihres Namens (und ggf. Instagram-Profils) einverstanden sind.",
+        aboutTeamLabel: "Ein paar Worte über dich / euer Team (optional)",
+        aboutTeamPh: "wir sind schön, sportlich und hyperintelligent …",
+        btnNext: "Weiter zu Projekt & Upload",
+        btnBack: "← Zurück",
+        secProject: "projekt & upload",
+        projTitleLabel: "Projekt-Titel",
+        projTitlePh: "das beste haus der welt",
+        projDescLabel: "Projektbeschreibung",
+        projDescPh: "ausgehend von hermann czechs vision für wien …",
+        spectrumLabel: "Wo ordnet ihr euer Projekt ein?",
+        spectrumHint: "Klicke oder ziehe den Flamingo frei ins Feld zwischen Knappheit und Überfluss.",
+        spectrumTapHint: "Hier klicken oder tippen, um den Flamingo zu platzieren",
+        poleLeft: "Knappheit",
+        poleRight: "Überfluss",
+        spectrumReasonLabel: "Kurze, knappe Begründung / eure Gedanken dazu",
+        spectrumReasonPh: "Warum habt ihr euer Projekt genau hier eingeordnet?",
+        uploadCombinedLabel: "Dateien hochladen oder Filesharing-Link",
+        uploadHint: "Dateien können nacheinander hinzugefügt werden (nichts wird überschrieben). Empfohlen: autor_projektname_01.jpg · max. 20 MB/Datei.",
+        dropTitle: "Dateien auswählen oder hier reinziehen",
+        dropSub: "JPG, PNG, PDF, MP4 … Mehrfachauswahl & Nachlegen möglich",
+        orLinkDivider: "oder Filesharing-Link (Berechtigungen beachten!)",
+        shareLinkPh: "https://drive.google.com/… oder WeTransfer / Dropbox",
+        page2LaptopHint: "Dateien liegen am Laptop?",
+        page2LaptopBtn: "Stand an Laptop senden",
+        aiFieldLabel: "KI / AI wurde verwendet? (optional)",
+        aiFieldPh: "Falls ja, kurz wofür (z. B. Renderings, Text) – sonst leer lassen",
+        finalConsentLabel: "Ich bin / war Student:in an der TU Wien, bestätige, dass ich über alle erforderlichen Rechte an den eingereichten Materialien verfüge (keine fremden Fotos/Grafiken ohne Erlaubnis; inkl. Einverständnis ggf. eingetragener Mitbearbeiter:innen), und erlaube flamingo die Veröffentlichung auf Instagram (sowie den oben gewählten Kanälen).",
+        privacySubmitNote: "Datenschutz: Deine Angaben und Dateien werden zur Prüfung, Layout-Erstellung und Veröffentlichung privat in Google Drive gespeichert. Widerruf & Löschung jederzeit per Mail an flamingo.vienna@gmail.com.",
+        btnSubmit: "fertig, mehr habe ich nicht",
+        thanksTitle: "Fantastisch",
+        thanks1: "Heute Abend werden wir zur Feier eurer Einsendung unser Kleingeld zusammenkratzen und morgen werden wir uns an den Grund für die Feierei erinnern und den Beitrag vorbereiten; es kann ein bisschen dauern, also nutzt die Zeit um all euren Freunden und Feinden von uns zu erzählen.",
+        thanks2: "Vielen Dank für die Teilnahme und dass ihr euch die Zeit genommen habt – das Team von flamingo",
+        btnBackToPortal: "← Zurück zum Portal",
+        btnRestart: "Weitere Einreichung starten",
+        errEmail: "Bitte gib eine gültige E-Mail-Adresse an.",
+        errSemester: "Bitte wähle aus, aus welchem Semester die Dokumente stammen.",
+        errSemesterOther: "Bitte gib das Semester im Textfeld an.",
+        errProjType: "Bitte wähle mindestens eine Projektart aus.",
+        errCourse: "Bitte gib Kurs und Professor:in für den Unikurs an.",
+        errName: "Bitte gib deinen Namen an.",
+        errMemberName: "Bitte gib den Namen für alle hinzugefügten Mitbearbeiter:innen an (oder entferne leere Zeilen).",
+        errProjTitle: "Bitte gib einen Projekt-Titel an.",
+        errProjDesc: "Bitte schreibe eine kurze Projektbeschreibung.",
+        errSpectrum: "Bitte platziere den Flamingo im Feld zwischen Knappheit und Überfluss.",
+        errSpectrumReason: "Bitte gib eine kurze Begründung zu deiner Einordnung an.",
+        errUploadOrLink: "Bitte lade mindestens eine Datei hoch oder füge einen gültigen Filesharing-Link (https://…) ein.",
+        errShareLinkInvalid: "Bitte gib einen gültigen Link ein (beginnend mit https://…).",
+        errFinalConsent: "Bitte bestätige TU-Wien-Status, Bild-/Materialrechte und die Veröffentlichung."
+      },
+      en: {
+        themeTitle: "“scarcity & abundance”",
+        bannerIntro: "Plans, sketches, photos, videos, texts – anything related to the theme is welcome. We do the layout! Currently open to TU Vienna students & alumni.",
+        tabModeNew: "New submission",
+        tabModeFollowup: "Add files later",
+        secFollowup: "add files to existing submission",
+        followupIntro: "Already submitted a project and want to add more images, plans, or a link? Simply enter the project code from your confirmation email.",
+        followupCodeLabel: "your project code",
+        followupCodeHint: "4-digit code from your confirmation email (e.g. 4829).",
+        followupUploadLabel: "additional files or filesharing link",
+        followupNoteLabel: "short note (optional)",
+        followupNotePh: "e.g. updated floor plans, please replace previous version …",
+        btnFollowupSubmit: "Send follow-up",
+        codeCardKicker: "Your follow-up code",
+        btnCopyCode: "Copy code",
+        btnCodeCopied: "✓ Code copied",
+        codeCardMeta: "We automatically email this code and a direct link to {email} so you can add more files to your submission anytime.",
+        thanksFollowupTitle: "Follow-up received",
+        thanksFollowupMsg: "Your additional files have been added to submission {code}. If you left a note, we will see it right when preparing the layout.",
+        errFollowupCode: "Please enter your 4-digit project code (e.g. 4829).",
+        errCodeNotFound: "No submission found with code {code} — please double-check the code from your confirmation email.",
+        errFileTooLarge: "File “{name}” is larger than 20 MB. Please use a filesharing link (Drive / WeTransfer) for very large files.",
+        errServerGeneric: "Something went wrong while submitting ({detail}). Please try again or reach out to us on Instagram (@flamingo.architektur).",
+        progCreate: "Saving details …",
+        progUpload: "Uploading file {idx} of {total} ({name}) …",
+        progFinalize: "Finishing submission …",
+        progFollowupCheck: "Checking project code {code} …",
+        mailSending: "Sending email …",
+        mailSentOk: "✓ Email with your resume link was sent to {email}! (valid for 24 hours)",
+        handoffPrompt: "Files on your laptop or want to continue later?",
+        handoffBtn: "Send to laptop / save draft",
+        handoffStatusEmpty: "Send the direct submission link to your laptop via AirDrop, WhatsApp, copy link, or email.",
+        handoffStatusDraft: "Your current progress (all entries & theme placement) is saved under a short link for 24 hours and deleted automatically afterwards.",
+        draftExpired: "This saved draft expired after 24 hours — please start a fresh submission.",
+        btnPreparingLink: "Creating link …",
+        btnNativeShare: "Share / AirDrop",
+        btnCopyDraft: "Copy link",
+        btnCopied: "✓ Link copied",
+        btnMailtoDraft: "Open Mail app",
+        handoffEmailPh: "your@email.at (for reminder link)",
+        btnSendEmail: "Send via email",
+        handoffPrivacy: "Privacy: Your email is only used once to send this link and is never stored.",
+        mailInvalidErr: "Please enter a valid email address.",
+        draftRestored: "✓ Your saved draft has been restored — you can pick up right where you left off!",
+        secGeneral: "general",
+        emailLabel: "email (for inquiries)",
+        semesterLabel: "which semester are these documents from?",
+        other: "Other",
+        semesterOtherPh: "e.g. SS 25",
+        projTypeLabel: "the project is a …",
+        typeCourse: "university course",
+        typePersonal: "personal",
+        typeCompetition: "competition",
+        typeCustom: "made for flamingo",
+        projTypeOtherPh: "Please specify …",
+        praise: "you are amazing!",
+        courseLabel: "course",
+        coursePh: "e.g. design studio / module …",
+        profLabel: "professor",
+        compLabel: "competition",
+        compPh: "name of competition",
+        embargoLabel: "embargo until",
+        compResultLabel: "placement",
+        compResultPh: "e.g. 1st place",
+        extraChannelsLabel: "also okay to publish on (optional)",
+        consentWeb: "website",
+        consentPrint: "printed editions",
+        extraChannelsHint: "Instagram (post / story / reel) is included by default.",
+        secTeam: "you & your team",
+        authorRowLabel: "your name & instagram",
+        namePh: "first name, last name",
+        instaOptPh: "@instagram (optional)",
+        instaRowHint: "Enter your Instagram handle if you want to be tagged – otherwise leave blank.",
+        memberNamePh: "collaborator (first name, last name)",
+        addMemberBtn: "Add collaborator",
+        collabConsentNote: "Please only add collaborators who consent to publishing their names (and Instagram handles if entered).",
+        aboutTeamLabel: "a few words about you / your team (optional)",
+        aboutTeamPh: "we are beautiful, sporty and hyperintelligent …",
+        btnNext: "Next: project & upload",
+        btnBack: "← Back",
+        secProject: "project & upload",
+        projTitleLabel: "project title",
+        projTitlePh: "the best house in the world",
+        projDescLabel: "written project description",
+        projDescPh: "based on Le Corbusier's manifesto we developed a …",
+        spectrumLabel: "where would you place your project?",
+        spectrumHint: "Click or drag the flamingo anywhere inside the field between scarcity and abundance.",
+        spectrumTapHint: "Click or tap anywhere here to place the flamingo",
+        poleLeft: "scarcity",
+        poleRight: "abundance",
+        spectrumReasonLabel: "short explanation / your thoughts",
+        spectrumReasonPh: "Why did you place your project right there?",
+        uploadCombinedLabel: "upload files or filesharing link",
+        uploadHint: "You can add files step by step (nothing gets overwritten). Recommended: author_projectname_01.jpg · max. 20 MB/file.",
+        dropTitle: "Click to choose files or drag them here",
+        dropSub: "JPG, PNG, PDF, MP4 … multiple files & adding more supported",
+        orLinkDivider: "or paste filesharing link (check permissions!)",
+        shareLinkPh: "https://drive.google.com/… or WeTransfer / Dropbox",
+        page2LaptopHint: "Files sitting on your laptop?",
+        page2LaptopBtn: "Send draft to laptop",
+        aiFieldLabel: "artificial intelligence used? (optional)",
+        aiFieldPh: "If yes, briefly what for (e.g. visuals, text) – otherwise leave blank",
+        finalConsentLabel: "I am / have been a TU Vienna student, confirm that I hold all necessary rights to the submitted materials (no third-party photos/graphics without permission; including consent of any listed collaborators), and allow flamingo to publish them on Instagram (plus any optionally selected channels above).",
+        privacySubmitNote: "Privacy: Your entries and files are stored privately in Google Drive for review, layout, and publication. You may request deletion anytime via flamingo.vienna@gmail.com.",
+        btnSubmit: "I have nothing left",
+        thanksTitle: "Looking Good!",
+        thanks1: "Tonight, to celebrate your submission, we'll scrape together our spare change. Tomorrow, we'll remember the reason for the celebration and prepare the post; it might take a while, so use the time to tell all your friends and enemies about us.",
+        thanks2: "Thank you again for taking the time, the interest and your submission – the flamingo team",
+        btnBackToPortal: "← Back to portal",
+        btnRestart: "Start another submission",
+        errEmail: "Please enter a valid email address.",
+        errSemester: "Please select which semester the documents are from.",
+        errSemesterOther: "Please specify the semester in the text field.",
+        errProjType: "Please select at least one project type.",
+        errCourse: "Please fill in both course and professor for the university course.",
+        errName: "Please enter your name.",
+        errMemberName: "Please enter the name of every added collaborator (or remove empty rows).",
+        errProjTitle: "Please enter a project title.",
+        errProjDesc: "Please enter a written project description.",
+        errSpectrum: "Please place the flamingo inside the scarcity / abundance field.",
+        errSpectrumReason: "Please enter a short explanation for your placement.",
+        errUploadOrLink: "Please upload at least one file or provide a valid filesharing link (https://…).",
+        errShareLinkInvalid: "Please enter a valid URL starting with https://…",
+        errFinalConsent: "Please confirm TU Vienna status, material rights, and publication consent."
+      }
+    };
+
+    // Sprache aus ?lang=en / ?lang=de übernehmen (Default: de)
+    const initialLangParam = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+    let lang = initialLangParam === "en" ? "en" : "de";
+    let mode = "new"; // "new" | "followup"
+    let currentPage = 1;
+    let lastSubmitKind = "new";
+    let lastSubmissionMeta = { code: "", email: "" };
+    let spectrumPoint = null;
+    let selectedFiles = [];
+    let followupFiles = [];
+    let members = [];
+
+    function t(key) {
+      return (I18N[lang] && I18N[lang][key]) || key;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/"/g, "&quot;");
+    }
+
+    function normalizeCode(val) {
+      return String(val || "").replace(/[^0-9]/g, "").slice(0, 4);
+    }
+
+    function getCleanFormUrl() {
+      return window.location.origin + window.location.pathname + "?lang=" + lang;
+    }
+
+    // Aktuelles Thema & Akzentfarbe dynamisch aus Briefing-Sheet laden (Cache -> Snapshot -> Live API)
+    function applyThemeFromPortalData(data) {
+      const sub = data && data.submissionData;
+      if (!sub || typeof sub !== "object") return;
+      const color = String(sub.themeColor || "").trim();
+      if (/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(color)) {
+        document.documentElement.style.setProperty("--accent", color);
+      }
+      if (sub.themeDe && String(sub.themeDe).trim()) {
+        I18N.de.themeTitle = String(sub.themeDe).trim();
+      }
+      if (sub.themeEn && String(sub.themeEn).trim()) {
+        I18N.en.themeTitle = String(sub.themeEn).trim();
+      }
+      document.getElementById("themeHeading").textContent = t("themeTitle");
+    }
+
+    (function loadLiveThemeBranding() {
+      try {
+        const cached = localStorage.getItem(PORTAL_CACHE_KEY);
+        if (cached) applyThemeFromPortalData(JSON.parse(cached));
+      } catch (e) {}
+
+      fetch(PORTAL_SNAPSHOT_URL, { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d) applyThemeFromPortalData(d); })
+        .catch(function () {});
+
+      fetch(PORTAL_API_URL, { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d) applyThemeFromPortalData(d); })
+        .catch(function () {});
+    })();
+
+    async function apiPost(bodyObj) {
+      const res = await fetch(SUBMIT_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(bodyObj)
+      });
+      const text = await res.text();
+      let json;
+      try {
+        json = JSON.parse(text);
+      } catch (e) {
+        throw new Error("HTTP " + res.status);
+      }
+      if (!json || json.ok === false) {
+        const err = new Error((json && json.error) || "server_error");
+        err.code = json && json.error;
+        throw err;
+      }
+      return json;
+    }
+
+    function fileToBase64(file) {
+      return new Promise(function (resolve, reject) {
+        const reader = new FileReader();
+        reader.onload = function () {
+          const result = String(reader.result || "");
+          const comma = result.indexOf(",");
+          resolve(comma !== -1 ? result.slice(comma + 1) : result);
+        };
+        reader.onerror = function () { reject(new Error("file_read_error")); };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function setProgress(prefix, show, text, pct) {
+      const box = document.getElementById("uploadProgress" + prefix);
+      const txt = document.getElementById("uploadProgress" + prefix + "Text");
+      const bar = document.getElementById("uploadProgress" + prefix + "Bar");
+      box.classList.toggle("show", !!show);
+      if (text) txt.textContent = text;
+      if (typeof pct === "number") bar.style.width = Math.max(5, Math.min(100, pct)) + "%";
+    }
+
+    // Exportiert das grafische Themenfeld als hochauflösendes transparentes PNG
+    // (nur weiße Linien + weißer Logo-Flamingo — direkt für InDesign-Vorlagen)
+    function renderSpectrumWhitePng(point) {
+      return new Promise(function (resolve) {
+        const W = 1860;
+        const H = 630;
+        const canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext("2d");
+
+        // 1. Feines 10x4 Raster (weiß, dezent)
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+        ctx.lineWidth = 2;
+        for (let i = 1; i < 10; i++) {
+          const x = Math.round((W / 10) * i) + 0.5;
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, H);
+          ctx.stroke();
+        }
+        for (let j = 1; j < 4; j++) {
+          const y = Math.round((H / 4) * j) + 0.5;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(W, y);
+          ctx.stroke();
+        }
+
+        // 2. Mittelachsen
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.60)";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(W / 2, 0);
+        ctx.lineTo(W / 2, H);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, H / 2);
+        ctx.lineTo(W, H / 2);
+        ctx.stroke();
+
+        // 3. Fadenkreuz durch den platzierten Flamingo
+        const px = (point.pctX / 100) * W;
+        const py = (point.pctY / 100) * H;
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.90)";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(px, 0);
+        ctx.lineTo(px, H);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, py);
+        ctx.lineTo(W, py);
+        ctx.stroke();
+
+        // 4. Außenrahmen (rein weiß)
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(1.5, 1.5, W - 3, H - 3);
+
+        // 5. Original-Flamingo in reinem Weiß (#FFFFFF) auf der platzierten Position
+        const img = new Image();
+        img.onload = function () {
+          try {
+            const fw = 101;
+            const fh = 144;
+            const tmp = document.createElement("canvas");
+            tmp.width = fw;
+            tmp.height = fh;
+            const tctx = tmp.getContext("2d");
+            tctx.imageSmoothingEnabled = true;
+            tctx.imageSmoothingQuality = "high";
+            tctx.drawImage(img, 0, 0, fw, fh);
+            tctx.globalCompositeOperation = "source-in";
+            tctx.fillStyle = "#FFFFFF";
+            tctx.fillRect(0, 0, fw, fh);
+            ctx.drawImage(tmp, Math.round(px - fw / 2), Math.round(py - fh / 2));
+            resolve(canvas.toDataURL("image/png"));
+          } catch (e) {
+            resolve("");
+          }
+        };
+        img.onerror = function () {
+          try { resolve(canvas.toDataURL("image/png")); } catch (e) { resolve(""); }
+        };
+        img.src = "../favicon.png";
+      });
+    }
+
+    function autoGrow(el) {
+      el.style.height = "auto";
+      el.style.height = Math.max(40, el.scrollHeight) + "px";
+    }
+
+    document.querySelectorAll(".compact-grow").forEach(function (ta) {
+      ta.addEventListener("input", function () { autoGrow(ta); });
+    });
+
+    function setLanguage(nextLang, updateUrl) {
+      lang = nextLang === "en" ? "en" : "de";
+      if (updateUrl && window.history && window.history.replaceState) {
+        const u = new URL(window.location.href);
+        u.searchParams.set("lang", lang);
+        window.history.replaceState(null, "", u.toString());
+      }
+      applyTranslations();
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = lang;
+      document.getElementById("langDe").classList.toggle("active", lang === "de");
+      document.getElementById("langEn").classList.toggle("active", lang === "en");
+      document.getElementById("themeHeading").textContent = t("themeTitle");
+
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        el.textContent = t(el.dataset.i18n);
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+        el.placeholder = t(el.dataset.i18nPlaceholder);
+      });
+
+      renderMembers();
+      refreshThanksView();
+    }
+
+    document.getElementById("langDe").addEventListener("click", function () { setLanguage("de", true); });
+    document.getElementById("langEn").addEventListener("click", function () { setLanguage("en", true); });
+
+    // Mode switcher ("new" vs "followup") + page navigation
+    const tabModeNew = document.getElementById("tabModeNew");
+    const tabModeFollowup = document.getElementById("tabModeFollowup");
+    const modeTabsWrap = document.getElementById("modeTabsWrap");
+
+    function setMode(nextMode, prefillCode) {
+      mode = nextMode === "followup" ? "followup" : "new";
+      tabModeNew.classList.toggle("active", mode === "new");
+      tabModeNew.setAttribute("aria-selected", mode === "new" ? "true" : "false");
+      tabModeFollowup.classList.toggle("active", mode === "followup");
+      tabModeFollowup.setAttribute("aria-selected", mode === "followup" ? "true" : "false");
+      modeTabsWrap.style.display = "block";
+
+      if (mode === "followup") {
+        document.getElementById("page1").classList.remove("active");
+        document.getElementById("page2").classList.remove("active");
+        document.getElementById("page3").classList.remove("active");
+        document.getElementById("pageFollowup").classList.add("active");
+        document.getElementById("stepIndicator").textContent = "+";
+        document.getElementById("progressFill").style.width = "100%";
+        document.getElementById("themeBanner").classList.add("compact");
+        document.getElementById("handoffBar").style.display = "none";
+        if (prefillCode) {
+          document.getElementById("followupCode").value = normalizeCode(prefillCode);
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        document.getElementById("pageFollowup").classList.remove("active");
+        goToPage(currentPage <= 2 ? currentPage : 1);
+      }
+    }
+
+    tabModeNew.addEventListener("click", function () { setMode("new"); });
+    tabModeFollowup.addEventListener("click", function () { setMode("followup"); });
+
+    function goToPage(n) {
+      currentPage = n;
+      document.getElementById("pageFollowup").classList.remove("active");
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById("page" + i).classList.toggle("active", i === n);
+      }
+      const stepEl = document.getElementById("stepIndicator");
+      stepEl.textContent = n <= 2 ? (n + " / 2") : "✓";
+      document.getElementById("progressFill").style.width = n === 1 ? "50%" : "100%";
+      document.getElementById("themeBanner").classList.toggle("compact", n !== 1);
+      document.getElementById("handoffBar").style.display = (n === 3 || mode === "followup") ? "none" : "block";
+      modeTabsWrap.style.display = n === 3 ? "none" : "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function syncCheckedClasses(scope) {
+      (scope || document).querySelectorAll(".check-item, .pill-choice").forEach(function (lbl) {
+        const inp = lbl.querySelector("input");
+        if (inp) lbl.classList.toggle("checked", inp.checked);
+      });
+    }
+
+    function showError(id, msg) {
+      const el = document.getElementById(id);
+      if (!msg) {
+        el.classList.remove("show");
+        el.textContent = "";
+      } else {
+        el.textContent = msg;
+        el.classList.add("show");
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    // Dynamic Semester options (3 most recent TU Wien semesters + Other, current pre-selected)
+    function getRecentSemesters(date) {
+      const d = date || new Date();
+      const m = d.getMonth();
+      const y = d.getFullYear();
+      let isWS, startYear;
+      if (m >= 9) {
+        isWS = true;
+        startYear = y;
+      } else if (m <= 1) {
+        isWS = true;
+        startYear = y - 1;
+      } else {
+        isWS = false;
+        startYear = y;
+      }
+      const list = [];
+      for (let i = 0; i < 3; i++) {
+        if (isWS) {
+          list.push("WS " + String(startYear).slice(-2) + "/" + String(startYear + 1).slice(-2));
+          isWS = false;
+        } else {
+          list.push("SS " + String(startYear).slice(-2));
+          isWS = true;
+          startYear -= 1;
+        }
+      }
+      return list;
+    }
+
+    const recentSemesters = getRecentSemesters();
+    const semesterGroup = document.getElementById("semesterGroup");
+
+    function initSemesterChoices() {
+      semesterGroup.innerHTML = recentSemesters.map(function (sem, idx) {
+        return '<label class="pill-choice' + (idx === 0 ? ' checked' : '') + '">' +
+          '<input type="radio" name="docSemester" value="' + escapeAttr(sem) + '"' + (idx === 0 ? ' checked' : '') + ' />' +
+          escapeHtml(sem) +
+        '</label>';
+      }).join("") +
+        '<label class="pill-choice">' +
+          '<input type="radio" name="docSemester" value="other" />' +
+          '<span data-i18n="other"></span>' +
+        '</label>';
+
+      semesterGroup.querySelectorAll('input[name="docSemester"]').forEach(function (r) {
+        r.addEventListener("change", function () {
+          document.getElementById("semesterOtherWrap").classList.toggle("hidden", r.value !== "other" || !r.checked);
+          syncCheckedClasses();
+        });
+      });
+    }
+
+    initSemesterChoices();
+
+    // Project Type pills conditional logic
+    function updateProjectTypeLogic() {
+      const checked = Array.from(document.querySelectorAll('input[name="projType"]:checked')).map(function (c) { return c.value; });
+      document.getElementById("praiseBanner").classList.toggle("hidden", checked.indexOf("custom_flamingo") === -1);
+      document.getElementById("courseFields").classList.toggle("hidden", checked.indexOf("university_course") === -1);
+      document.getElementById("competitionFields").classList.toggle("hidden", checked.indexOf("competition") === -1);
+      document.getElementById("projTypeOtherWrap").classList.toggle("hidden", checked.indexOf("other") === -1);
+      syncCheckedClasses();
+    }
+
+    document.querySelectorAll('input[name="projType"]').forEach(function (cb) {
+      cb.addEventListener("change", updateProjectTypeLogic);
+    });
+
+    document.getElementById("consentWeb").addEventListener("change", function () { syncCheckedClasses(); });
+    document.getElementById("consentPrint").addEventListener("change", function () { syncCheckedClasses(); });
+    document.getElementById("finalConsent").addEventListener("change", function () { syncCheckedClasses(); });
+
+    // Dynamic "+ Add collaborator" rows (up to 6 collaborators = 7 people total)
+    const membersList = document.getElementById("membersList");
+    const btnAddMember = document.getElementById("btnAddMember");
+    const collabConsentWrap = document.getElementById("collabConsentWrap");
+
+    function renderMembers() {
+      collabConsentWrap.classList.toggle("hidden", members.length === 0);
+      btnAddMember.classList.toggle("hidden", members.length >= 6);
+
+      if (members.length === 0) {
+        membersList.innerHTML = "";
+        membersList.classList.add("hidden");
+        syncCheckedClasses();
+        return;
+      }
+
+      membersList.classList.remove("hidden");
+      membersList.innerHTML = members.map(function (m, idx) {
+        return (
+          '<div class="person-row has-remove">' +
+            '<input class="input js-member-name" data-idx="' + idx + '" type="text" placeholder="' + escapeAttr(t("memberNamePh")) + '" value="' + escapeAttr(m.name) + '" />' +
+            '<input class="input js-member-insta" data-idx="' + idx + '" type="text" placeholder="' + escapeAttr(t("instaOptPh")) + '" value="' + escapeAttr(m.insta) + '" />' +
+            '<button class="btn-remove-person js-member-remove" data-idx="' + idx + '" type="button" aria-label="Remove">&times;</button>' +
+          '</div>'
+        );
+      }).join("");
+
+      membersList.querySelectorAll(".js-member-name").forEach(function (inp) {
+        inp.addEventListener("input", function () {
+          members[Number(inp.dataset.idx)].name = inp.value;
+        });
+      });
+      membersList.querySelectorAll(".js-member-insta").forEach(function (inp) {
+        inp.addEventListener("input", function () {
+          members[Number(inp.dataset.idx)].insta = inp.value;
+        });
+      });
+      membersList.querySelectorAll(".js-member-remove").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          members.splice(Number(btn.dataset.idx), 1);
+          renderMembers();
+        });
+      });
+      syncCheckedClasses();
+    }
+
+    btnAddMember.addEventListener("click", function () {
+      if (members.length >= 6) return;
+      members.push({ name: "", insta: "" });
+      renderMembers();
+      const inputs = membersList.querySelectorAll(".js-member-name");
+      if (inputs.length) inputs[inputs.length - 1].focus();
+    });
+
+    // STEP 1 validation -> Step 2
+    document.getElementById("btnPage1Next").addEventListener("click", function () {
+      const emailVal = document.getElementById("email").value.trim();
+      if (!emailVal || emailVal.indexOf("@") === -1) return showError("errorPage1", t("errEmail"));
+
+      const semChecked = document.querySelector('input[name="docSemester"]:checked');
+      if (!semChecked) return showError("errorPage1", t("errSemester"));
+      if (semChecked.value === "other" && !document.getElementById("semesterOther").value.trim()) {
+        return showError("errorPage1", t("errSemesterOther"));
+      }
+
+      const types = Array.from(document.querySelectorAll('input[name="projType"]:checked')).map(function (c) { return c.value; });
+      if (types.length === 0) return showError("errorPage1", t("errProjType"));
+      if (types.indexOf("university_course") !== -1) {
+        if (!document.getElementById("courseName").value.trim() || !document.getElementById("professor").value.trim()) {
+          return showError("errorPage1", t("errCourse"));
+        }
+      }
+
+      if (!document.getElementById("authorName").value.trim()) return showError("errorPage1", t("errName"));
+
+      if (members.length > 0) {
+        for (let i = 0; i < members.length; i++) {
+          if (!members[i].name.trim()) return showError("errorPage1", t("errMemberName"));
+        }
+      }
+
+      showError("errorPage1", "");
+      goToPage(2);
+    });
+
+    // STEP 2: Interactive Spectrum Canvas
+    const spectrumCanvas = document.getElementById("spectrumCanvas");
+    const spectrumDot = document.getElementById("spectrumDot");
+    const crosshairV = document.getElementById("crosshairV");
+    const crosshairH = document.getElementById("crosshairH");
+    let isDraggingSpectrum = false;
+
+    function setSpectrumFromClientPoint(clientX, clientY) {
+      const rect = spectrumCanvas.getBoundingClientRect();
+      const relX = Math.max(0.04, Math.min(0.96, (clientX - rect.left) / rect.width));
+      const relY = Math.max(0.14, Math.min(0.86, (clientY - rect.top) / rect.height));
+      const valX = Math.round(((Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)) * 10) - 5) * 10) / 10;
+      const valY = Math.round(relY * 100);
+
+      spectrumPoint = { x: valX, y: valY, pctX: relX * 100, pctY: relY * 100 };
+      spectrumCanvas.classList.add("has-point");
+      spectrumCanvas.setAttribute("aria-valuenow", String(valX));
+
+      const leftPct = (relX * 100).toFixed(2) + "%";
+      const topPct = (relY * 100).toFixed(2) + "%";
+      spectrumDot.style.left = leftPct;
+      spectrumDot.style.top = topPct;
+      crosshairV.style.left = leftPct;
+      crosshairH.style.top = topPct;
+    }
+
+    spectrumCanvas.addEventListener("pointerdown", function (e) {
+      isDraggingSpectrum = true;
+      spectrumCanvas.setPointerCapture(e.pointerId);
+      setSpectrumFromClientPoint(e.clientX, e.clientY);
+    });
+    spectrumCanvas.addEventListener("pointermove", function (e) {
+      if (!isDraggingSpectrum) return;
+      setSpectrumFromClientPoint(e.clientX, e.clientY);
+    });
+    spectrumCanvas.addEventListener("pointerup", function () { isDraggingSpectrum = false; });
+    spectrumCanvas.addEventListener("pointercancel", function () { isDraggingSpectrum = false; });
+
+    spectrumCanvas.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      const curX = spectrumPoint ? spectrumPoint.x : 0;
+      const nextX = Math.max(-5, Math.min(5, Math.round((curX + (e.key === "ArrowRight" ? 0.5 : -0.5)) * 10) / 10));
+      const rect = spectrumCanvas.getBoundingClientRect();
+      const clientX = rect.left + ((nextX + 5) / 10) * rect.width;
+      const clientY = rect.top + (spectrumPoint ? (spectrumPoint.pctY / 100) : 0.5) * rect.height;
+      setSpectrumFromClientPoint(clientX, clientY);
+    });
+
+    // Multi-file upload helper (shared by main upload & follow-up upload)
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    function bindDropzone(inputEl, zoneEl, listEl, targetArr, thumbPrefix) {
+      function addTo(files) {
+        Array.from(files || []).forEach(function (f) {
+          const exists = targetArr.some(function (s) { return s.name === f.name && s.size === f.size; });
+          if (!exists) targetArr.push(f);
+        });
+        render();
+      }
+      function render() {
+        if (targetArr.length === 0) {
+          listEl.innerHTML = "";
+          return;
+        }
+        listEl.innerHTML = targetArr.map(function (f, idx) {
+          const ext = (f.name.split(".").pop() || "FILE").slice(0, 4);
+          const isImg = /^image\//.test(f.type);
+          const thumbId = thumbPrefix + "_" + idx;
+          return (
+            '<div class="file-row">' +
+              '<div class="file-info">' +
+                (isImg ? '<img id="' + thumbId + '" class="file-thumb" alt="" />' : '<div class="file-badge">' + escapeHtml(ext) + '</div>') +
+                '<div class="file-meta">' +
+                  '<div class="file-name">' + escapeHtml(f.name) + '</div>' +
+                  '<div class="file-size">' + formatBytes(f.size) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<button type="button" class="file-remove" data-idx="' + idx + '" aria-label="Remove">&times;</button>' +
+            '</div>'
+          );
+        }).join("");
+
+        targetArr.forEach(function (f, idx) {
+          if (/^image\//.test(f.type)) {
+            const img = document.getElementById(thumbPrefix + "_" + idx);
+            if (img) img.src = URL.createObjectURL(f);
+          }
+        });
+
+        listEl.querySelectorAll(".file-remove").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            targetArr.splice(Number(btn.dataset.idx), 1);
+            render();
+          });
+        });
+      }
+
+      zoneEl.addEventListener("click", function () { inputEl.click(); });
+      zoneEl.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputEl.click(); } });
+      inputEl.addEventListener("change", function () { addTo(inputEl.files); inputEl.value = ""; });
+      zoneEl.addEventListener("dragover", function (e) { e.preventDefault(); zoneEl.classList.add("dragover"); });
+      zoneEl.addEventListener("dragleave", function () { zoneEl.classList.remove("dragover"); });
+      zoneEl.addEventListener("drop", function (e) {
+        e.preventDefault();
+        zoneEl.classList.remove("dragover");
+        addTo(e.dataTransfer.files);
+      });
+    }
+
+    bindDropzone(
+      document.getElementById("fileInput"),
+      document.getElementById("dropzone"),
+      document.getElementById("fileList"),
+      selectedFiles,
+      "thumb"
+    );
+    bindDropzone(
+      document.getElementById("followupFileInput"),
+      document.getElementById("followupDropzone"),
+      document.getElementById("followupFileList"),
+      followupFiles,
+      "fthumb"
+    );
+
+    const followupCodeInput = document.getElementById("followupCode");
+    followupCodeInput.addEventListener("input", function () {
+      followupCodeInput.value = normalizeCode(followupCodeInput.value);
+    });
+
+    function refreshThanksView() {
+      const heading = document.getElementById("thanksHeading");
+      const copyNew = document.getElementById("thanksCopyNew");
+      const copyFollow = document.getElementById("thanksCopyFollowup");
+      const codeCard = document.getElementById("thanksCodeCard");
+      if (lastSubmitKind === "followup") {
+        heading.textContent = t("thanksFollowupTitle");
+        copyNew.classList.add("hidden");
+        copyFollow.classList.remove("hidden");
+        codeCard.classList.add("hidden");
+        document.getElementById("thanksFollowupMsg").textContent =
+          t("thanksFollowupMsg").replace("{code}", lastSubmissionMeta.code || "");
+      } else {
+        heading.textContent = t("thanksTitle");
+        copyNew.classList.remove("hidden");
+        copyFollow.classList.add("hidden");
+        codeCard.classList.remove("hidden");
+        document.getElementById("generatedCodeDisplay").textContent = lastSubmissionMeta.code || "";
+        document.getElementById("codeCardMeta").textContent =
+          t("codeCardMeta").replace("{email}", lastSubmissionMeta.email || "");
+      }
+    }
+
+    // FOLLOW-UP validation & live upload
+    const btnFollowupSubmit = document.getElementById("btnFollowupSubmit");
+    btnFollowupSubmit.addEventListener("click", async function () {
+      const codeVal = normalizeCode(followupCodeInput.value);
+      followupCodeInput.value = codeVal;
+      if (codeVal.length !== 4) return showError("errorFollowup", t("errFollowupCode"));
+
+      const linkVal = document.getElementById("followupLink").value.trim();
+      const hasFiles = followupFiles.length > 0;
+      const hasLink = linkVal.length > 0;
+      if (!hasFiles && !hasLink) return showError("errorFollowup", t("errUploadOrLink"));
+      if (hasLink && !/^https?:\/\//i.test(linkVal)) return showError("errorFollowup", t("errShareLinkInvalid"));
+
+      for (let i = 0; i < followupFiles.length; i++) {
+        if (followupFiles[i].size > MAX_SINGLE_FILE_BYTES) {
+          return showError("errorFollowup", t("errFileTooLarge").replace("{name}", followupFiles[i].name));
+        }
+      }
+
+      showError("errorFollowup", "");
+      btnFollowupSubmit.disabled = true;
+
+      try {
+        setProgress("Followup", true, t("progFollowupCheck").replace("{code}", codeVal), 15);
+        const startRes = await apiPost({
+          action: "start_followup",
+          code: codeVal,
+          filesharingLink: linkVal,
+          note: document.getElementById("followupNote").value.trim()
+        });
+
+        for (let i = 0; i < followupFiles.length; i++) {
+          const f = followupFiles[i];
+          const pct = 20 + Math.round(((i + 0.5) / Math.max(1, followupFiles.length)) * 65);
+          setProgress(
+            "Followup",
+            true,
+            t("progUpload").replace("{idx}", String(i + 1)).replace("{total}", String(followupFiles.length)).replace("{name}", f.name),
+            pct
+          );
+          const b64 = await fileToBase64(f);
+          await apiPost({
+            action: "upload_file",
+            uploadToken: startRes.uploadToken,
+            fileName: f.name,
+            mimeType: f.type || "application/octet-stream",
+            base64Data: b64
+          });
+        }
+
+        setProgress("Followup", true, t("progFinalize"), 92);
+        await apiPost({
+          action: "finalize_followup",
+          uploadToken: startRes.uploadToken
+        });
+
+        setProgress("Followup", false);
+        btnFollowupSubmit.disabled = false;
+
+        lastSubmitKind = "followup";
+        lastSubmissionMeta = { code: codeVal, email: "" };
+        refreshThanksView();
+        goToPage(3);
+      } catch (err) {
+        setProgress("Followup", false);
+        btnFollowupSubmit.disabled = false;
+        if (err && err.code === "code_not_found") {
+          showError("errorFollowup", t("errCodeNotFound").replace("{code}", codeVal));
+        } else {
+          showError("errorFollowup", t("errServerGeneric").replace("{detail}", err.message || String(err)));
+        }
+      }
+    });
+
+    // STEP 2 validation & live submit
+    const btnSubmit = document.getElementById("btnSubmit");
+    document.getElementById("btnPage2Back").addEventListener("click", function () { goToPage(1); });
+    btnSubmit.addEventListener("click", async function () {
+      if (!document.getElementById("projectTitle").value.trim()) return showError("errorPage2", t("errProjTitle"));
+      if (!document.getElementById("projectDesc").value.trim()) return showError("errorPage2", t("errProjDesc"));
+      if (!spectrumPoint) return showError("errorPage2", t("errSpectrum"));
+      if (!document.getElementById("spectrumReason").value.trim()) return showError("errorPage2", t("errSpectrumReason"));
+
+      const linkVal = document.getElementById("shareLink").value.trim();
+      const hasFiles = selectedFiles.length > 0;
+      const hasLink = linkVal.length > 0;
+      if (!hasFiles && !hasLink) return showError("errorPage2", t("errUploadOrLink"));
+      if (hasLink && !/^https?:\/\//i.test(linkVal)) return showError("errorPage2", t("errShareLinkInvalid"));
+
+      for (let i = 0; i < selectedFiles.length; i++) {
+        if (selectedFiles[i].size > MAX_SINGLE_FILE_BYTES) {
+          return showError("errorPage2", t("errFileTooLarge").replace("{name}", selectedFiles[i].name));
+        }
+      }
+
+      if (!document.getElementById("finalConsent").checked) return showError("errorPage2", t("errFinalConsent"));
+
+      showError("errorPage2", "");
+
+      const semChecked = document.querySelector('input[name="docSemester"]:checked');
+      const types = Array.from(document.querySelectorAll('input[name="projType"]:checked')).map(function (c) { return c.value; });
+      const authorInstaVal = document.getElementById("authorInsta").value.trim();
+      const aiReasonVal = document.getElementById("aiReason").value.trim();
+
+      const collaborators = members.map(function (m) {
+        const handle = m.insta.trim();
+        return {
+          name: m.name.trim(),
+          instagramConsent: handle.length > 0,
+          instagram: handle
+        };
+      });
+
+      const submission = {
+        language: lang,
+        theme: t("themeTitle"),
+        tuViennaStudent: true,
+        rightsConfirmed: true,
+        email: document.getElementById("email").value.trim(),
+        consent: {
+          instagram: true,
+          website: document.getElementById("consentWeb").checked,
+          print: document.getElementById("consentPrint").checked
+        },
+        documentSemester: semChecked.value === "other" ? document.getElementById("semesterOther").value.trim() : semChecked.value,
+        projectTypes: types,
+        projectTypeOther: types.indexOf("other") !== -1 ? document.getElementById("projTypeOther").value.trim() : "",
+        course: types.indexOf("university_course") !== -1 ? document.getElementById("courseName").value.trim() : "",
+        professor: types.indexOf("university_course") !== -1 ? document.getElementById("professor").value.trim() : "",
+        competition: types.indexOf("competition") !== -1 ? {
+          name: document.getElementById("compName").value.trim(),
+          placement: document.getElementById("compResult").value.trim(),
+          embargoUntil: document.getElementById("embargoUntil").value
+        } : null,
+        author: {
+          name: document.getElementById("authorName").value.trim(),
+          instagramConsent: authorInstaVal.length > 0,
+          instagram: authorInstaVal
+        },
+        teamCount: 1 + collaborators.length,
+        collaboratorsConsent: collaborators.length > 0,
+        collaborators: collaborators,
+        aboutTeam: document.getElementById("aboutTeam").value.trim(),
+        projectTitle: document.getElementById("projectTitle").value.trim(),
+        projectDescription: document.getElementById("projectDesc").value.trim(),
+        themePlacement: {
+          score: spectrumPoint.x,
+          yPercent: spectrumPoint.y,
+          reason: document.getElementById("spectrumReason").value.trim()
+        },
+        submissionVia: hasFiles && hasLink ? "both" : (hasFiles ? "upload" : "link"),
+        filesharingLink: linkVal,
+        expectedFileNames: selectedFiles.map(function (f) { return f.name; }),
+        aiUsed: aiReasonVal.length > 0,
+        aiReason: aiReasonVal
+      };
+
+      btnSubmit.disabled = true;
+      try {
+        setProgress("Main", true, t("progCreate"), 15);
+        const spectrumPngDataUrl = await renderSpectrumWhitePng(spectrumPoint);
+        const spectrumPngBase64 = spectrumPngDataUrl ? (spectrumPngDataUrl.split(",")[1] || "") : "";
+
+        const createRes = await apiPost({
+          action: "create_submission",
+          submission: submission,
+          formUrl: getCleanFormUrl()
+        });
+
+        // Transparentes weißes Themenfeld-PNG für InDesign direkt mit in den Projektordner laden
+        if (spectrumPngBase64) {
+          await apiPost({
+            action: "upload_file",
+            uploadToken: createRes.uploadToken,
+            fileName: "Themenfeld.png",
+            mimeType: "image/png",
+            base64Data: spectrumPngBase64
+          });
+        }
+
+        for (let i = 0; i < selectedFiles.length; i++) {
+          const f = selectedFiles[i];
+          const pct = 20 + Math.round(((i + 0.5) / Math.max(1, selectedFiles.length)) * 65);
+          setProgress(
+            "Main",
+            true,
+            t("progUpload").replace("{idx}", String(i + 1)).replace("{total}", String(selectedFiles.length)).replace("{name}", f.name),
+            pct
+          );
+          const b64 = await fileToBase64(f);
+          await apiPost({
+            action: "upload_file",
+            uploadToken: createRes.uploadToken,
+            fileName: f.name,
+            mimeType: f.type || "application/octet-stream",
+            base64Data: b64
+          });
+        }
+
+        setProgress("Main", true, t("progFinalize"), 92);
+        await apiPost({
+          action: "finalize_submission",
+          uploadToken: createRes.uploadToken
+        });
+
+        setProgress("Main", false);
+        btnSubmit.disabled = false;
+
+        lastSubmitKind = "new";
+        lastSubmissionMeta = {
+          code: createRes.code,
+          email: submission.email
+        };
+        refreshThanksView();
+        goToPage(3);
+      } catch (err) {
+        setProgress("Main", false);
+        btnSubmit.disabled = false;
+        showError("errorPage2", t("errServerGeneric").replace("{detail}", err.message || String(err)));
+      }
+    });
+
+    document.getElementById("btnCopyCode").addEventListener("click", function () {
+      const btn = this;
+      const code = lastSubmissionMeta.code || "";
+      const done = function () {
+        btn.textContent = t("btnCodeCopied");
+        btn.classList.add("is-done");
+        setTimeout(function () {
+          btn.textContent = t("btnCopyCode");
+          btn.classList.remove("is-done");
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done).catch(function () {
+          window.prompt("Code kopieren:", code);
+        });
+      } else {
+        window.prompt("Code kopieren:", code);
+      }
+    });
+
+    document.getElementById("btnRestart").addEventListener("click", function () {
+      window.location.href = getCleanFormUrl();
+    });
+
+    // Laptop Handoff: 24h Short Link (#d=xxxxxx), Share/AirDrop & Email
+    function collectDraftState() {
+      const semChecked = document.querySelector('input[name="docSemester"]:checked');
+      const types = Array.from(document.querySelectorAll('input[name="projType"]:checked')).map(function (c) { return c.value; });
+      return {
+        v: 3,
+        lang: lang,
+        page: currentPage <= 2 ? currentPage : 1,
+        email: document.getElementById("email").value.trim(),
+        sem: semChecked ? semChecked.value : "",
+        semO: document.getElementById("semesterOther").value.trim(),
+        pt: types,
+        ptO: document.getElementById("projTypeOther").value.trim(),
+        crs: document.getElementById("courseName").value.trim(),
+        prf: document.getElementById("professor").value.trim(),
+        cmp: document.getElementById("compName").value.trim(),
+        res: document.getElementById("compResult").value.trim(),
+        emb: document.getElementById("embargoUntil").value,
+        cW: document.getElementById("consentWeb").checked,
+        cP: document.getElementById("consentPrint").checked,
+        nm: document.getElementById("authorName").value.trim(),
+        aI: document.getElementById("authorInsta").value.trim(),
+        mb: members,
+        abt: document.getElementById("aboutTeam").value.trim(),
+        pT: document.getElementById("projectTitle").value.trim(),
+        pD: document.getElementById("projectDesc").value.trim(),
+        sp: spectrumPoint ? { x: spectrumPoint.x, y: spectrumPoint.y } : null,
+        spR: document.getElementById("spectrumReason").value.trim(),
+        sl: document.getElementById("shareLink").value.trim(),
+        aiR: document.getElementById("aiReason").value.trim(),
+        fc: document.getElementById("finalConsent").checked
+      };
+    }
+
+    function hasMeaningfulDraft(d) {
+      return !!(d.email || d.nm || d.pT || d.pD || d.sp || d.pt.length || (d.mb && d.mb.length) || d.sl);
+    }
+
+    let cachedDraftHash = "";
+    let cachedShortUrl = "";
+
+    async function buildShortResumeUrl() {
+      const base = getCleanFormUrl();
+      const draft = collectDraftState();
+      if (!hasMeaningfulDraft(draft)) return { url: base, hasDraft: false };
+      const sig = JSON.stringify(draft);
+      if (sig === cachedDraftHash && cachedShortUrl) {
+        return { url: cachedShortUrl, hasDraft: true };
+      }
+      try {
+        const res = await apiPost({ action: "save_draft", draft: draft });
+        if (res && res.draftId) {
+          cachedDraftHash = sig;
+          cachedShortUrl = base + "#d=" + res.draftId;
+          return { url: cachedShortUrl, hasDraft: true };
+        }
+      } catch (e) {}
+      return { url: base, hasDraft: false };
+    }
+
+    function applyDraftState(d) {
+      if (!d || typeof d !== "object") return false;
+      if (d.lang === "de" || d.lang === "en") lang = d.lang;
+      document.getElementById("email").value = d.email || "";
+
+      const savedSem = d.sem || d.yr;
+      if (savedSem) {
+        const r = document.querySelector('input[name="docSemester"][value="' + savedSem.replace(/"/g, '\\"') + '"]');
+        if (r) {
+          r.checked = true;
+          document.getElementById("semesterOtherWrap").classList.toggle("hidden", savedSem !== "other");
+        } else {
+          const rOther = document.querySelector('input[name="docSemester"][value="other"]');
+          if (rOther) rOther.checked = true;
+          document.getElementById("semesterOtherWrap").classList.remove("hidden");
+          document.getElementById("semesterOther").value = savedSem;
+        }
+      }
+      if (d.semO || d.yrO) document.getElementById("semesterOther").value = d.semO || d.yrO || "";
+
+      const types = Array.isArray(d.pt) ? d.pt : [];
+      document.querySelectorAll('input[name="projType"]').forEach(function (cb) {
+        cb.checked = types.indexOf(cb.value) !== -1;
+      });
+      document.getElementById("projTypeOther").value = d.ptO || "";
+      updateProjectTypeLogic();
+
+      document.getElementById("courseName").value = d.crs || "";
+      document.getElementById("professor").value = d.prf || "";
+      document.getElementById("compName").value = d.cmp || "";
+      document.getElementById("compResult").value = d.res || "";
+      document.getElementById("embargoUntil").value = d.emb || "";
+
+      document.getElementById("consentWeb").checked = !!d.cW;
+      document.getElementById("consentPrint").checked = !!d.cP;
+
+      document.getElementById("authorName").value = d.nm || "";
+      document.getElementById("authorInsta").value = d.aI || "";
+
+      if (Array.isArray(d.mb)) {
+        members = d.mb.slice(0, 6).map(function (m) {
+          return { name: String(m.name || ""), insta: String(m.insta || "") };
+        });
+      }
+      renderMembers();
+
+      const aboutEl = document.getElementById("aboutTeam");
+      aboutEl.value = d.abt || "";
+      if (aboutEl.value) autoGrow(aboutEl);
+
+      document.getElementById("projectTitle").value = d.pT || "";
+      document.getElementById("projectDesc").value = d.pD || "";
+
+      const reasonEl = document.getElementById("spectrumReason");
+      reasonEl.value = d.spR || "";
+      if (reasonEl.value) autoGrow(reasonEl);
+
+      document.getElementById("shareLink").value = d.sl || "";
+      document.getElementById("aiReason").value = d.aiR || "";
+      document.getElementById("finalConsent").checked = !!d.fc;
+
+      applyTranslations();
+      syncCheckedClasses();
+      goToPage(Math.max(1, Math.min(2, Number(d.page) || 1)));
+
+      if (d.sp && typeof d.sp.x === "number") {
+        const pctX = ((d.sp.x + 5) / 10) * 100;
+        const pctY = typeof d.sp.y === "number" ? d.sp.y : 50;
+        spectrumPoint = { x: d.sp.x, y: pctY, pctX: pctX, pctY: pctY };
+        spectrumCanvas.classList.add("has-point");
+        spectrumCanvas.setAttribute("aria-valuenow", String(d.sp.x));
+        spectrumDot.style.left = pctX.toFixed(2) + "%";
+        spectrumDot.style.top = pctY.toFixed(2) + "%";
+        crosshairV.style.left = pctX.toFixed(2) + "%";
+        crosshairH.style.top = pctY.toFixed(2) + "%";
+      }
+      return true;
+    }
+
+    const handoffToggle = document.getElementById("handoffToggle");
+    const handoffDrawer = document.getElementById("handoffDrawer");
+    const handoffStatus = document.getElementById("handoffStatus");
+    const handoffEmail = document.getElementById("handoffEmail");
+    const mailStatusBox = document.getElementById("mailStatusBox");
+
+    function openHandoffDrawer(forceOpen) {
+      const isOpen = forceOpen ? true : !handoffDrawer.classList.contains("open");
+      handoffDrawer.classList.toggle("open", isOpen);
+      handoffToggle.classList.toggle("open", isOpen);
+      if (isOpen) {
+        const draft = collectDraftState();
+        const hasD = hasMeaningfulDraft(draft);
+        handoffStatus.textContent = hasD ? t("handoffStatusDraft") : t("handoffStatusEmpty");
+        const knownEmail = document.getElementById("email").value.trim();
+        if (knownEmail && !handoffEmail.value.trim()) handoffEmail.value = knownEmail;
+        if (hasD) buildShortResumeUrl();
+      }
+    }
+
+    handoffToggle.addEventListener("click", function () { openHandoffDrawer(false); });
+    document.getElementById("btnPage2Laptop").addEventListener("click", function () {
+      openHandoffDrawer(true);
+      document.getElementById("handoffBar").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    function copyTextToClipboard(text, btnEl) {
+      const done = function () {
+        const orig = t("btnCopyDraft");
+        btnEl.textContent = t("btnCopied");
+        btnEl.classList.add("is-done");
+        setTimeout(function () {
+          btnEl.textContent = orig;
+          btnEl.classList.remove("is-done");
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {
+          window.prompt("Link kopieren:", text);
+        });
+      } else {
+        window.prompt("Link kopieren:", text);
+      }
+    }
+
+    document.getElementById("btnCopyDraft").addEventListener("click", async function () {
+      const btn = this;
+      btn.textContent = t("btnPreparingLink");
+      const info = await buildShortResumeUrl();
+      copyTextToClipboard(info.url, btn);
+    });
+
+    document.getElementById("btnNativeShare").addEventListener("click", async function () {
+      const info = await buildShortResumeUrl();
+      if (navigator.share) {
+        navigator.share({
+          title: "flamingo — " + t("themeTitle"),
+          text: info.hasDraft ? t("handoffStatusDraft") : t("handoffStatusEmpty"),
+          url: info.url
+        }).catch(function () {});
+      } else {
+        copyTextToClipboard(info.url, document.getElementById("btnCopyDraft"));
+      }
+    });
+
+    document.getElementById("btnMailtoDraft").addEventListener("click", async function () {
+      const info = await buildShortResumeUrl();
+      const subj = encodeURIComponent("flamingo — " + t("themeTitle"));
+      const body = encodeURIComponent(
+        (info.hasDraft ? t("handoffStatusDraft") : t("handoffStatusEmpty")) + "\n\n" + info.url
+      );
+      const to = encodeURIComponent(handoffEmail.value.trim());
+      window.location.href = "mailto:" + to + "?subject=" + subj + "&body=" + body;
+    });
+
+    const btnSendDraftEmail = document.getElementById("btnSendDraftEmail");
+    btnSendDraftEmail.addEventListener("click", async function () {
+      const to = handoffEmail.value.trim();
+      if (!to || to.indexOf("@") === -1) {
+        mailStatusBox.textContent = t("mailInvalidErr");
+        mailStatusBox.classList.add("show");
+        return;
+      }
+      mailStatusBox.textContent = t("mailSending");
+      mailStatusBox.classList.add("show");
+      btnSendDraftEmail.disabled = true;
+
+      try {
+        const info = await buildShortResumeUrl();
+        await apiPost({
+          action: "send_handoff_email",
+          email: to,
+          resumeUrl: info.url,
+          hasDraft: info.hasDraft,
+          language: lang,
+          theme: t("themeTitle")
+        });
+        mailStatusBox.textContent = t("mailSentOk").replace("{email}", to);
+      } catch (err) {
+        mailStatusBox.textContent = t("errServerGeneric").replace("{detail}", err.message || String(err));
+      } finally {
+        btnSendDraftEmail.disabled = false;
+      }
+    });
+
+    document.getElementById("closeDraftBanner").addEventListener("click", function () {
+      document.getElementById("draftRestoredBanner").classList.remove("show");
+    });
+
+    applyTranslations();
+
+    // Restore #d=ID (short 24h draft) OR #add=CODE (follow-up)
+    (async function restoreFromHashIfPresent() {
+      const h = window.location.hash || "";
+      if (h.indexOf("#add=") === 0) {
+        const code = decodeURIComponent(h.slice("#add=".length));
+        setMode("followup", code);
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", getCleanFormUrl());
+        }
+        return;
+      }
+      if (h.indexOf("#d=") === 0) {
+        const draftId = decodeURIComponent(h.slice("#d=".length)).trim();
+        try {
+          const res = await apiPost({ action: "load_draft", draftId: draftId });
+          if (res && res.draft && applyDraftState(res.draft)) {
+            document.getElementById("draftRestoredBanner").classList.add("show");
+          }
+        } catch (err) {
+          showError("errorPage1", t("draftExpired"));
+        }
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", getCleanFormUrl());
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
