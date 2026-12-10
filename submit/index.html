@@ -1194,7 +1194,8 @@
         <div class="field-label"><span data-i18n="projTypeLabel"></span><span class="req">*</span></div>
         <div class="choice-grid" id="projTypeGroup">
           <label class="pill-choice"><input type="checkbox" name="projType" value="university_course" /><span data-i18n="typeCourse"></span></label>
-          <label class="pill-choice"><input type="checkbox" name="projType" value="thesis" /><span data-i18n="typeThesis"></span></label>
+          <label class="pill-choice"><input type="checkbox" name="projType" value="bachelor_thesis" /><span data-i18n="typeBachelor"></span></label>
+          <label class="pill-choice"><input type="checkbox" name="projType" value="master_thesis" /><span data-i18n="typeMaster"></span></label>
           <label class="pill-choice"><input type="checkbox" name="projType" value="personal" /><span data-i18n="typePersonal"></span></label>
           <label class="pill-choice"><input type="checkbox" name="projType" value="competition" /><span data-i18n="typeCompetition"></span></label>
           <label class="pill-choice"><input type="checkbox" name="projType" value="custom_flamingo" /><span data-i18n="typeCustom"></span></label>
@@ -1507,7 +1508,8 @@
         semesterOtherPh: "z. B. SS 25",
         projTypeLabel: "Das Projekt ist ein …",
         typeCourse: "Unikurs",
-        typeThesis: "Diplom / Bachelorthesis",
+        typeBachelor: "Bachelorthesis",
+        typeMaster: "Diplom- / Masterthesis",
         typePersonal: "Persönlich",
         typeCompetition: "Wettbewerb",
         typeCustom: "Extra für flamingo",
@@ -1523,10 +1525,10 @@
         embargoLabel: "Embargo bis",
         compResultLabel: "Platzierung",
         compResultPh: "z. B. 1. Platz",
-        extraChannelsLabel: "Zusätzlich auch veröffentlichen auf (optional)",
+        extraChannelsLabel: "Zusätzliche Erlaubnis zur Veröffentlichung (optional)",
         consentWeb: "Website",
         consentPrint: "Print-Ausgaben",
-        extraChannelsHint: "Instagram (Post / Story / Reel) ist Standard für die Einreichung.",
+        extraChannelsHint: "Instagram (Post / Story / Reel) ist Standard; Website & Print vorsorglich für mögliche zukünftige Ausgaben.",
         secTeam: "du & dein team",
         authorRowLabel: "Dein Name & Instagram",
         namePh: "Vorname, Nachname",
@@ -1636,7 +1638,8 @@
         semesterOtherPh: "e.g. SS 25",
         projTypeLabel: "the project is a …",
         typeCourse: "university course",
-        typeThesis: "diploma / bachelor's thesis",
+        typeBachelor: "bachelor's thesis",
+        typeMaster: "diploma / master's thesis",
         typePersonal: "personal",
         typeCompetition: "competition",
         typeCustom: "made for flamingo",
@@ -1652,10 +1655,10 @@
         embargoLabel: "embargo until",
         compResultLabel: "placement",
         compResultPh: "e.g. 1st place",
-        extraChannelsLabel: "also okay to publish on (optional)",
+        extraChannelsLabel: "additional permission to publish on (optional)",
         consentWeb: "website",
         consentPrint: "printed editions",
-        extraChannelsHint: "Instagram (post / story / reel) is included by default.",
+        extraChannelsHint: "Instagram (post / story / reel) is included by default; website & print just in case for future editions.",
         secTeam: "you & your team",
         authorRowLabel: "your name & instagram",
         namePh: "first name, last name",
@@ -2083,7 +2086,7 @@
     function updateProjectTypeLogic() {
       const checked = Array.from(document.querySelectorAll('input[name="projType"]:checked')).map(function (c) { return c.value; });
       const hasCourse = checked.indexOf("university_course") !== -1;
-      const hasThesis = checked.indexOf("thesis") !== -1;
+      const hasThesis = checked.indexOf("bachelor_thesis") !== -1 || checked.indexOf("master_thesis") !== -1;
       document.getElementById("praiseBanner").classList.toggle("hidden", checked.indexOf("custom_flamingo") === -1);
       document.getElementById("courseFields").classList.toggle("hidden", !hasCourse);
       document.getElementById("thesisFields").classList.toggle("hidden", !hasThesis || hasCourse);
@@ -2471,7 +2474,7 @@
         projectTypeOther: types.indexOf("other") !== -1 ? document.getElementById("projTypeOther").value.trim() : "",
         course: types.indexOf("university_course") !== -1 ? document.getElementById("courseName").value.trim() : "",
         professor: types.indexOf("university_course") !== -1 ? document.getElementById("professor").value.trim() : "",
-        supervisor: types.indexOf("thesis") !== -1 ? document.getElementById("thesisSupervisor").value.trim() : "",
+        supervisor: (types.indexOf("bachelor_thesis") !== -1 || types.indexOf("master_thesis") !== -1) ? document.getElementById("thesisSupervisor").value.trim() : "",
         competition: types.indexOf("competition") !== -1 ? {
           name: document.getElementById("compName").value.trim(),
           placement: document.getElementById("compResult").value.trim(),
