@@ -1219,6 +1219,12 @@
         </div>
       </div>
 
+      <!-- Conditional: Diploma / Bachelor's Thesis -->
+      <div id="thesisFields" class="field hidden">
+        <label class="field-label" for="thesisSupervisor" data-i18n="supervisorLabel"></label>
+        <input id="thesisSupervisor" class="input" type="text" data-i18n-placeholder="supervisorPh" />
+      </div>
+
       <!-- Conditional: Competition -->
       <div id="competitionFields" class="field hidden">
         <div class="field-row-2" style="margin-bottom: 10px;">
@@ -1510,6 +1516,8 @@
         courseLabel: "Kurs",
         coursePh: "z. B. Entwerfen / Modul …",
         profLabel: "Professor:in",
+        supervisorLabel: "Betreuer:in / Professor:in",
+        supervisorPh: "z. B. Otto Wagner himself",
         compLabel: "Wettbewerb",
         compPh: "welcher Wettbewerb?",
         embargoLabel: "Embargo bis",
@@ -1637,6 +1645,8 @@
         courseLabel: "course",
         coursePh: "e.g. design studio / module …",
         profLabel: "professor",
+        supervisorLabel: "supervisor / professor",
+        supervisorPh: "e.g. Otto Wagner himself",
         compLabel: "competition",
         compPh: "name of competition",
         embargoLabel: "embargo until",
@@ -2072,8 +2082,11 @@
     // Project Type pills conditional logic
     function updateProjectTypeLogic() {
       const checked = Array.from(document.querySelectorAll('input[name="projType"]:checked')).map(function (c) { return c.value; });
+      const hasCourse = checked.indexOf("university_course") !== -1;
+      const hasThesis = checked.indexOf("thesis") !== -1;
       document.getElementById("praiseBanner").classList.toggle("hidden", checked.indexOf("custom_flamingo") === -1);
-      document.getElementById("courseFields").classList.toggle("hidden", checked.indexOf("university_course") === -1);
+      document.getElementById("courseFields").classList.toggle("hidden", !hasCourse);
+      document.getElementById("thesisFields").classList.toggle("hidden", !hasThesis || hasCourse);
       document.getElementById("competitionFields").classList.toggle("hidden", checked.indexOf("competition") === -1);
       document.getElementById("projTypeOtherWrap").classList.toggle("hidden", checked.indexOf("other") === -1);
       syncCheckedClasses();
@@ -2458,6 +2471,7 @@
         projectTypeOther: types.indexOf("other") !== -1 ? document.getElementById("projTypeOther").value.trim() : "",
         course: types.indexOf("university_course") !== -1 ? document.getElementById("courseName").value.trim() : "",
         professor: types.indexOf("university_course") !== -1 ? document.getElementById("professor").value.trim() : "",
+        supervisor: types.indexOf("thesis") !== -1 ? document.getElementById("thesisSupervisor").value.trim() : "",
         competition: types.indexOf("competition") !== -1 ? {
           name: document.getElementById("compName").value.trim(),
           placement: document.getElementById("compResult").value.trim(),
@@ -2590,6 +2604,7 @@
         ptO: document.getElementById("projTypeOther").value.trim(),
         crs: document.getElementById("courseName").value.trim(),
         prf: document.getElementById("professor").value.trim(),
+        sup: document.getElementById("thesisSupervisor").value.trim(),
         cmp: document.getElementById("compName").value.trim(),
         res: document.getElementById("compResult").value.trim(),
         emb: document.getElementById("embargoUntil").value,
@@ -2664,6 +2679,7 @@
 
       document.getElementById("courseName").value = d.crs || "";
       document.getElementById("professor").value = d.prf || "";
+      document.getElementById("thesisSupervisor").value = d.sup || "";
       document.getElementById("compName").value = d.cmp || "";
       document.getElementById("compResult").value = d.res || "";
       document.getElementById("embargoUntil").value = d.emb || "";
