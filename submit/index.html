@@ -38,7 +38,7 @@
       display: none !important;
     }
 
-    /* Sticky Header */
+    /* Sticky Header (exakt abgestimmt auf flamingovienna.page) */
     .top-bar {
       position: sticky;
       top: 0;
@@ -50,8 +50,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 20px;
+      padding: 0 16px;
       gap: 12px;
+    }
+
+    @media (min-width: 900px) {
+      .top-bar {
+        padding: 0 28px;
+      }
     }
 
     .top-left {
@@ -62,15 +68,15 @@
     }
 
     .brand-mark {
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: -0.02em;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.01em;
       color: var(--ink);
       text-decoration: none;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 9px;
     }
 
     .brand-mark:hover {
@@ -78,9 +84,11 @@
     }
 
     .brand-mark-logo {
-      height: 20px;
+      height: 26px;
       width: auto;
       display: block;
+      filter: grayscale(100%) brightness(0);
+      flex-shrink: 0;
     }
 
     .top-right {
@@ -140,26 +148,23 @@
     .theme-banner {
       background: var(--accent);
       color: #ffffff;
-      padding: 26px 0 28px;
+      padding: 32px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: padding 0.2s ease;
     }
 
     .theme-banner.compact {
-      padding: 16px 0 18px;
+      padding: 20px 0;
     }
 
     .theme-banner-inner {
+      width: 100%;
       max-width: 660px;
       margin: 0 auto;
       padding: 0 20px;
       text-align: center;
-    }
-
-    .banner-kicker {
-      font-size: 11.5px;
-      letter-spacing: 0.05em;
-      opacity: 0.88;
-      margin-bottom: 4px;
     }
 
     .banner-title {
@@ -1102,7 +1107,7 @@
     <div class="top-left">
       <a href="../" class="brand-mark" aria-label="Zurück zu flamingo">
         <img src="../favicon.png" alt="" class="brand-mark-logo" />
-        <span>flamingo</span>
+        <span data-i18n="headerLabel"></span>
       </a>
     </div>
     <div class="top-right">
@@ -1118,7 +1123,6 @@
 
   <section id="themeBanner" class="theme-banner">
     <div class="theme-banner-inner">
-      <div class="banner-kicker">einsendungen // submissions</div>
       <h1 id="themeHeading" class="banner-title">„Knappheit &amp; Überfluss“</h1>
       <p class="banner-intro" data-i18n="bannerIntro"></p>
     </div>
@@ -1445,6 +1449,7 @@
 
     const I18N = {
       de: {
+        headerLabel: "Einsendung",
         themeTitle: "„Knappheit & Überfluss“",
         bannerIntro: "Pläne, Skizzen, Fotos, Videos, Texte – alles, was zum Thema passt, darf eingesendet werden. Wir übernehmen das Layout! Aktuell offen für Studierende & Alumni der TU Wien.",
         tabModeNew: "Neue Einreichung",
@@ -1570,6 +1575,7 @@
         errFinalConsent: "Bitte bestätige TU-Wien-Status, Bild-/Materialrechte und die Veröffentlichung."
       },
       en: {
+        headerLabel: "Submission",
         themeTitle: "“scarcity & abundance”",
         bannerIntro: "Plans, sketches, photos, videos, texts – anything related to the theme is welcome. We do the layout! Currently open to TU Vienna students & alumni.",
         tabModeNew: "New submission",
