@@ -1254,6 +1254,75 @@
       return String(str || "").trim().replace(/^\[+/, "").replace(/\]+$/, "").trim();
     }
 
+    function extractLatestEventDate(text) {
+      const str = String(text || "");
+      const re = /(\d{1,2})\.(\d{1,2})\.(\d{2,4})/g;
+      let match;
+      let latest = null;
+      while ((match = re.exec(str)) !== null) {
+        const day = parseInt(match[1], 10);
+        const month = parseInt(match[2], 10) - 1;
+        let year = parseInt(match[3], 10);
+        if (year < 100) year += 2000;
+        const d = new Date(year, month, day);
+        if (!isNaN(d.getTime()) && d.getFullYear() === year && d.getMonth() === month && d.getDate() === day) {
+          d.setHours(0, 0, 0, 0);
+          if (!latest || d.getTime() > latest.getTime()) latest = d;
+        }
+      }
+      return latest;
+    }
+
+    function filterUpcomingEvents(rawList) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const todayMs = today.getTime();
+      const result = [];
+
+      for (let i = 0; i < rawList.length; i++) {
+        const ev = Object.assign({}, rawList[i]);
+        if (!ev || !ev.title) continue;
+
+        // Vergangene Zusatztermine (extraDates) direkt mit aussortieren
+        const rawExtras = Array.isArray(ev.extraDates) ? ev.extraDates : [];
+        const upcomingExtras = [];
+        for (let j = 0; j < rawExtras.length; j++) {
+          const slotDate = extractLatestEventDate(rawExtras[j]);
+          if (!slotDate || slotDate.getTime() >= todayMs) {
+            upcomingExtras.push(rawExtras[j]);
+          }
+        }
+        ev.extraDates = upcomingExtras;
+
+        const mainDate = extractLatestEventDate((ev.dateLabel || "") + " " + (ev.time || ""));
+        if (mainDate && mainDate.getTime() < todayMs) {
+          // Hauptdatum ist vorbei: Falls ein künftiger Zusatztermin existiert, diesen nach vorne rücken
+          if (upcomingExtras.length > 0) {
+            const nextSlot = upcomingExtras.shift();
+            const parts = String(nextSlot).split("·");
+            ev.dateLabel = (parts[0] || "").trim();
+            if (parts.length > 1) ev.time = parts.slice(1).join("·").trim();
+            ev.extraDates = upcomingExtras;
+            result.push(ev);
+          }
+          continue;
+        }
+
+        result.push(ev);
+      }
+
+      // Chronologisch sortieren, falls nachgerückte Zusatztermine (extraDates) später liegen
+      result.sort(function (a, b) {
+        const da = extractLatestEventDate((a.dateLabel || "") + " " + (a.time || ""));
+        const db = extractLatestEventDate((b.dateLabel || "") + " " + (b.time || ""));
+        if (da && db) return da.getTime() - db.getTime();
+        if (da) return -1;
+        if (db) return 1;
+        return 0;
+      });
+      return result;
+    }
+
     function isHighlightEvent(ev) {
       const hay = ((ev.type || "") + " " + (ev.title || "")).toLowerCase();
       return /(eröffnung|eroeffnung|vernissage|finissage|midissage|opening|premiere|vortrag|lecture|diskussion|podium|symposium|buchpräsentation|buchpraesentation|talk|panel|kurator)/i.test(hay);
@@ -1814,7 +1883,7 @@
       EVENTS_DATA = payload.eventsData || { events: [] };
       SUBMISSION_DATA = payload.submissionData || {};
       ALL_JOBS = (Array.isArray(JOBS_DATA.jobs) ? JOBS_DATA.jobs : []).filter(isAllowedJob);
-      ALL_EVENTS = clientMergeEvents(Array.isArray(EVENTS_DATA.events) ? EVENTS_DATA.events : []);
+      ALL_EVENTS = clientMergeEvents(filterUpcomingEvents(Array.isArray(EVENTS_DATA.events) ? EVENTS_DATA.events : []));
       hasLoadedData = true;
       lastPayloadSignature = sig;
 
